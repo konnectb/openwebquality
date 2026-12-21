@@ -14,7 +14,8 @@ Last updated: 2026-12-21. Applies to OpenWebQuality `0.1.0`.
 - Version: `0.1.0` (MIT License). Python 3.12+; Node.js 20+ only for optional browser tools.
 - Verified locally: `ruff check src tests` clean; `pytest` → 77 passed; `node --check node/*.mjs` OK; Python wheel builds; `action.yml` and `.github/workflows/ci.yml` parse as YAML; clean-environment install and real CLI audit pass.
 - Public repository: `https://github.com/konnectb/openwebquality` (branch `main`, MIT License, remote `origin`).
-- Release: `v0.1.0` matches the commit validated by GitHub Actions. CI runs on pushes and pull requests; check the Actions tab and Releases page for current remote status.
+- Release: [`v0.1.0`](https://github.com/konnectb/openwebquality/releases/tag/v0.1.0) is published on tag `v0.1.0`, which points to commit `d32b4acbbe11b6805dd6910f722c0f85cee106ff`. That commit passed CI run [50890259134](https://github.com/konnectb/openwebquality/actions/runs/50890259134) (success). CI runs on pushes and pull requests.
+- Verified remotely: anonymous repository access returns HTTP 200; the release wheel installs and runs in a clean environment; the composite action passed from an independent consumer workflow using `konnectb/openwebquality@v0.1.0`.
 - PyPI, npm and case-study publication: `NOT_RUN`. Case-study drafts and private audit evidence stay outside this repository until approved. Never copy private data, secrets or customer information into this repository.
 
 ## Implemented in 0.1.0
@@ -79,12 +80,12 @@ openwebquality audit https://example.com \
 3. Candidate improvements: configurable rule severity/thresholds, more locale-aware checks, expanded axe-core viewports, SARIF upload guidance and broader tests.
 4. Keep the project independent: no LLM calls, paid APIs, telemetry or mandatory accounts.
 
-## Release checklist (after approval)
+## Release checklist
 
-- [ ] Confirm MIT license, `THIRD_PARTY_NOTICES.md` and repository metadata.
-- [ ] Run secret/private-data scan and verify `.gitignore` excludes `.venv`, `node_modules`, reports, build output and env files.
-- [ ] Create the public repository (never the private commercial repository).
-- [ ] Commit and push `main`; verify the CI workflow result on GitHub.
-- [ ] Create tag and GitHub release `v0.1.0`; verify the built artifact.
-- [ ] Set repository description and topics; enable private vulnerability reporting.
+- [x] Confirm MIT license, `THIRD_PARTY_NOTICES.md` and repository metadata.
+- [x] Run secret/private-data scan and verify `.gitignore` excludes `.venv`, `node_modules`, reports, build output and env files.
+- [x] Create the public repository (never the private commercial repository).
+- [x] Commit and push `main`; verify the CI workflow result on GitHub.
+- [x] Create tag and GitHub release `v0.1.0`; verify the built artifact.
+- [x] Set repository description and topics; enable private vulnerability reporting.
 - [ ] Publish the case study only with approved wording.

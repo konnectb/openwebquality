@@ -4,7 +4,7 @@
 
 One command checks six dimensions, records evidence for every finding, and fails the build when quality drops.
 
-> **Status:** `v0.1.0` (December 2026). Public repository: [konnectb/openwebquality](https://github.com/konnectb/openwebquality). Local lint, 77 tests, Node syntax checks and package build pass. CI runs on GitHub Actions for pushes and pull requests; see the Actions tab and [HANDOFF.md](HANDOFF.md).
+> **Status:** `v0.1.0` (December 2026). Public repository: [konnectb/openwebquality](https://github.com/konnectb/openwebquality). Release [`v0.1.0`](https://github.com/konnectb/openwebquality/releases/tag/v0.1.0) is available on GitHub. Local lint, 77 tests, Node syntax checks and package build pass. CI passed on the release commit; see the Actions tab and [HANDOFF.md](HANDOFF.md).
 
 ## Why OpenWebQuality
 
