@@ -1,0 +1,15 @@
+{
+  "name": "openwebquality-tools",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Optional Node helpers for OpenWebQuality: Playwright rendering, axe-core and Lighthouse.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "lighthouse": "^13.9.0",
+    "playwright": "1.62.1"
+  }
+}

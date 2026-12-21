@@ -1,0 +1,90 @@
+# Technical handoff
+
+Last updated: 2026-12-21. Applies to OpenWebQuality `0.1.0`.
+
+## Session start rule
+
+1. Start every session from this repository's directory and confirm the Git root, branch and remotes.
+2. Read this file (the latest technical handoff), `AGENTS.md`, `README.md`, `CONTRIBUTING.md` and `SECURITY.md`.
+3. Do not assume a remote, tag, release or CI run exists. Verify current state before changing anything.
+4. Publication, commits, pushes and releases need explicit maintainer approval.
+
+## Current state
+
+- Version: `0.1.0` (MIT License). Python 3.12+; Node.js 20+ only for optional browser tools.
+- Verified locally: `ruff check src tests` clean; `pytest` → 77 passed; `node --check node/*.mjs` OK; Python wheel builds; `action.yml` and `.github/workflows/ci.yml` parse as YAML; clean-environment install and real CLI audit pass.
+- Public repository: `https://github.com/konnectb/openwebquality` (branch `main`, MIT License, remote `origin`).
+- Release: `v0.1.0` matches the commit validated by GitHub Actions. CI runs on pushes and pull requests; check the Actions tab and Releases page for current remote status.
+- PyPI, npm and case-study publication: `NOT_RUN`. Case-study drafts and private audit evidence stay outside this repository until approved. Never copy private data, secrets or customer information into this repository.
+
+## Implemented in 0.1.0
+
+- CLI `openwebquality audit <url>` with bounded same-origin crawling (1–25 pages), delay, timeout and internal link checks.
+- Six check modules: Technical SEO, AI Search Readiness, Structured Data, Accessibility, Performance and Basic Security.
+- Strict scoring: fixed severity penalties, module weights, and overall score based on completed modules only. `not_run` and `partial` modules never add points.
+- AI Search Readiness is separated from AI visibility. It checks crawler access, live bot probes, rendered vs served content and optional `llms.txt`. HTTP 429 on a bot probe is medium severity and is not proof of permanent blocking.
+- SSRF protection on every URL and redirect hop; read-only GET requests; request limits; DNS rebinding remains a known residual risk.
+- Reports: self-contained HTML (embedded CSS, no JavaScript, escaped evidence), JSON schema `1.0`, Markdown, and SARIF 2.1.0 (`--format sarif`).
+- Baseline comparison (`--compare`) and regression gate (`--fail-on`).
+- Optional Node tools: Playwright `1.62.1`, axe-core `4.14.1`, Lighthouse `13.9.0`; they degrade to `NOT_RUN` when missing.
+- Median Lighthouse option: `--lighthouse-runs N` (1–5) runs sequentially and reports medians for score, LCP, CLS, TBT and page weight. Failed runs mark Performance `partial`.
+- GitHub Action (`action.yml`) with `formats` and `lighthouse-runs` inputs; CI workflow; issue forms and PR template; license notice (`THIRD_PARTY_NOTICES.md`).
+
+## Architecture summary
+
+```text
+CLI -> URL/SSRF validation -> robots.txt -> bounded crawl + probes
+    -> pure check modules over CrawlResult -> scoring + comparison
+    -> report.json / report.html / report.md / report.sarif
+```
+
+- Network access lives in `crawler.py` and the Node adapters in `tools.py` / `node/`.
+- Check modules in `src/openwebquality/checks/` are pure and testable without network.
+- Report renderers live in `src/openwebquality/report/render.py`; CSS is embedded from `templates/report.css`.
+- Tests use local fixtures and a loopback HTTP server; they never call external networks.
+
+## Verify locally
+
+```bash
+python -m venv .venv
+pip install -e ".[dev]"
+ruff check src tests
+pytest
+node --check node/render.mjs && node --check node/axe.mjs && node --check node/lighthouse.mjs
+python -m build
+openwebquality --version
+```
+
+Read-only audit example with median Lighthouse and SARIF:
+
+```bash
+openwebquality audit https://example.com \
+  --max-pages 1 --delay 0.5 --timeout 20 \
+  --lighthouse-runs 3 --format html,json,md,sarif --output reports
+```
+
+## Known limitations
+
+- Lighthouse uses lab data on the main page only; median runs reduce but do not remove variance.
+- axe-core runs on the main page in a desktop viewport only; static accessibility checks are heuristic.
+- Basic Security is a header/configuration review, not a penetration test.
+- DNS rebinding between validation and connection is not fully eliminated; use an egress policy for hostile targets.
+- SARIF locations point to audited URLs and are not mapped to repository source files.
+- No config file yet; use CLI flags.
+
+## Next steps
+
+1. Maintainers: review and authorize publication. Then create the public repository under the approved account or organization, commit, push, verify GitHub Actions and publish release `v0.1.0`.
+2. Publish a read-only case study only after the text is approved. Never invent stars, users, downloads or contribution metrics.
+3. Candidate improvements: configurable rule severity/thresholds, more locale-aware checks, expanded axe-core viewports, SARIF upload guidance and broader tests.
+4. Keep the project independent: no LLM calls, paid APIs, telemetry or mandatory accounts.
+
+## Release checklist (after approval)
+
+- [ ] Confirm MIT license, `THIRD_PARTY_NOTICES.md` and repository metadata.
+- [ ] Run secret/private-data scan and verify `.gitignore` excludes `.venv`, `node_modules`, reports, build output and env files.
+- [ ] Create the public repository (never the private commercial repository).
+- [ ] Commit and push `main`; verify the CI workflow result on GitHub.
+- [ ] Create tag and GitHub release `v0.1.0`; verify the built artifact.
+- [ ] Set repository description and topics; enable private vulnerability reporting.
+- [ ] Publish the case study only with approved wording.

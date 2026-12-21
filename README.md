@@ -1,0 +1,159 @@
+# OpenWebQuality
+
+**Reproducible, evidence-backed web quality and AI-search readiness audits for small and medium websites.**
+
+One command checks six dimensions, records evidence for every finding, and fails the build when quality drops.
+
+> **Status:** `v0.1.0` (December 2026). Public repository: [konnectb/openwebquality](https://github.com/konnectb/openwebquality). Local lint, 77 tests, Node syntax checks and package build pass. CI runs on GitHub Actions for pushes and pull requests; see the Actions tab and [HANDOFF.md](HANDOFF.md).
+
+## Why OpenWebQuality
+
+- **One report, six dimensions:** Technical SEO, AI Search Readiness, Structured Data, Accessibility, Performance and Basic Security.
+- **Evidence first:** every finding includes affected URLs, HTTP or HTML evidence, a concrete fix, and a stable rule ID.
+- **Honest coverage:** modules report `COMPLETED`, `PARTIAL` or `NOT_RUN`. Partial and not-run modules never add points and are excluded from the overall score.
+- **AI readiness is checked as served:** robots.txt rules per AI bot, live probes with real bot user agents, server-rendered vs JavaScript-rendered content, quotable content structure and optional `llms.txt`.
+- **Regression gate:** compare against a previous report and exit non-zero on new or worsened findings.
+- **Developer-friendly outputs:** HTML, JSON, Markdown and SARIF 2.1.0. A median-of-runs option (`--lighthouse-runs`) reduces Lighthouse variance.
+- **Composes existing open source tools:** Lighthouse for performance, Playwright for rendering, axe-core for accessibility. It does not reinvent them.
+- **Local and free:** no account, no server, no database, no LLM calls, no paid APIs. Reports are static HTML, JSON and Markdown files.
+
+### AI Search Readiness is not AI visibility
+
+OpenWebQuality measures **readiness**: whether AI crawlers can fetch, parse and quote your content. It does **not** measure citations, rankings, mentions or how often AI answers reference your site. Real AI visibility requires a separate observation method with a defined prompt set, and it is out of scope for this MVP.
+
+## Quick start
+
+Requirements: Python 3.12+ and (optionally) Node.js 20+ for browser checks.
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -e ".[dev]"
+openwebquality audit https://example.com --output reports
+```
+
+Full coverage (AI rendered comparison, axe-core, Lighthouse):
+
+```bash
+npm install
+npx playwright install chromium
+openwebquality audit https://example.com --max-pages 1 --delay 0.5 --output reports
+```
+
+Without Node.js, static checks still run. Rendering, axe-core and Lighthouse report `NOT_RUN`, their modules report `PARTIAL` or `NOT_RUN`, and they are excluded from the overall score.
+
+Run the tests:
+
+```bash
+pytest -q
+ruff check src tests
+```
+
+## CLI reference
+
+```text
+openwebquality audit <url> [options]
+
+--max-pages N           Same-origin pages to crawl, 1–25 (default 1)
+--format LIST           html,json,md,sarif (default html,json,md)
+--output DIR            Output directory (default ./reports)
+--compare FILE          Compare with a previous report.json
+--fail-on LEVEL         critical|high|medium|low|info|none (default none)
+--timeout SECONDS       Per-request timeout (default 15)
+--delay SECONDS         Minimum delay between requests (default 0.5)
+--check-links N         Internal links to verify, 0–50 (default 10)
+--render MODE           auto|on|off: Playwright render + axe-core (default auto)
+--lighthouse MODE       auto|on|off: local Lighthouse performance (default auto)
+--lighthouse-runs N     Sequential Lighthouse runs; median values are used, 1–5 (default 1)
+--owner-authorized      Allow paths disallowed by robots.txt (your own site only)
+--allow-private         Allow loopback/private targets (local tests and fixtures only)
+```
+
+Exit codes:
+
+- `0` success and no gate failure.
+- `1` invalid options, rejected URL, unreachable target or write error.
+- `2` gate failed (`--fail-on`) or new/worsened regression at or above the threshold.
+
+### GitHub Action
+
+```yaml
+- name: OpenWebQuality audit
+  uses: konnectb/openwebquality@v0.1.0
+  with:
+    url: https://example.com
+    max-pages: "5"
+    fail-on: high
+    output-dir: openwebquality-report
+    node-tools: "true"
+```
+
+The action installs the Python package and, when `node-tools` is `true`, Playwright Chromium, Lighthouse and axe-core. Upload `output-dir` with `actions/upload-artifact` if you want to keep the report.
+
+## What gets checked
+
+| Module | Examples | Tool |
+| --- | --- | --- |
+| Technical SEO | title, meta description, H1, canonical, hreflang, noindex, robots.txt, sitemap, broken internal links | HTTP + served HTML |
+| AI Search Readiness | robots rules per AI bot, live bot probes, HTML vs rendered content, thin content, heading structure, `llms.txt` | HTTP + Playwright |
+| Structured Data | JSON-LD presence, syntax, WebSite/Organization/business types, required fields, URL consistency | served HTML |
+| Accessibility | `lang`, image alt, form labels, heading order, link names, iframe titles, axe-core rules | served HTML + axe-core |
+| Performance | Lighthouse mobile score, LCP, CLS, TBT, page weight | local Lighthouse |
+| Basic Security | HTTPS, HSTS, CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame protection, mixed content, cookie flags | HTTP headers + HTML |
+
+Scope and limits:
+
+- Lighthouse and axe-core run on the **main page only**; static checks cover all crawled pages.
+- Performance uses **mobile Lighthouse lab data**. The default is one run; use `--lighthouse-runs 3` (or up to 5) to report median values for score, LCP, CLS, TBT and page weight. If some runs fail, the Performance module is marked `PARTIAL` and excluded from the overall score.
+- Basic Security is a **configuration review**, not a vulnerability scan or penetration test.
+- `llms.txt` is optional and is reported at `info` severity.
+
+The complete rule catalog is in [docs/rules.md](docs/rules.md). Scoring and coverage rules are in [docs/scoring.md](docs/scoring.md). Security model is in [docs/architecture.md](docs/architecture.md) and [SECURITY.md](SECURITY.md).
+
+## Scoring model (short version)
+
+- Each module starts at 100 and subtracts a fixed penalty per unique failing rule: critical 30, high 18, medium 9, low 4, info 0.
+- Module weights: Technical SEO 22%, AI Search Readiness 20%, Structured Data 12%, Accessibility 16%, Performance 18%, Basic Security 12%.
+- Overall score = weighted average over **fully completed modules only**.
+- Overall coverage = completed modules / 6. Partial and not-run modules are listed in the report and never contribute points.
+- If no module completed, the overall score is `null` and the grade is `NOT RATED`.
+
+## Reports
+
+Each run writes `report.html`, `report.json` and `report.md`. Add `sarif` to `--format` (for example `--format html,json,md,sarif`) to also write `report.sarif`, a SARIF 2.1.0 file for developer tools. The HTML report is a single self-contained file with embedded CSS, no JavaScript and all untrusted evidence escaped. JSON uses `schema_version` `1.0` for automation and baseline comparison.
+
+SARIF levels: `critical` and `high` map to `error`, `medium` maps to `warning`, and `low` and `info` map to `note`. The original severity stays in result properties. Result locations point to the audited URLs, not to source files in a repository.
+
+The `--compare baseline.json` option adds new findings, resolved findings, worsened/improved severities and the score delta. New or worsened findings at or above `--fail-on` return exit code 2.
+
+## Responsible auditing and security
+
+- Read-only `GET` requests only. No form submissions, authentication or intrusion attempts.
+- SSRF protection blocks non-public schemes, credentials in URLs, non-standard ports, localhost, private/link-local/reserved IPs and redirects to private targets. Every redirect hop and every extra URL is validated.
+- Bounded response size, bounded crawl depth (`--max-pages` max 25), bounded link checks and a per-target request delay.
+- Browser helpers use a route guard that blocks non-http(s) and obvious private hosts unless `--allow-private` is set for local fixtures.
+- The audit bot identifies itself with an honest user agent. Only audit sites you own or are authorized to test.
+- No secrets are required or stored.
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). The project composes:
+
+- Python 3.12, `httpx`, `beautifulsoup4`
+- Playwright `1.62.1` + Chromium (optional)
+- axe-core `4.14.1` (optional)
+- Lighthouse `13.9.0` (optional)
+- pytest and ruff for development
+
+## Roadmap
+
+- v0.1.x: stabilize rules, documentation and tests.
+- Next: configurable rule severity/thresholds, more locale-aware checks, expanded axe-core viewports and SARIF upload guidance.
+- Later: publish a reproducible read-only case study after maintainer approval.
+
+Project handoff and release status: [HANDOFF.md](HANDOFF.md). Community value and maintenance: [docs/open-source-value.md](docs/open-source-value.md).
+
+## License
+
+MIT © 2026 Konnect Business LLC. See [LICENSE](LICENSE).

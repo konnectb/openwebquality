@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an evidence-based improvement that fits the project scope.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What user problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the rule, report change or CLI option. Include evidence it should show.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing tools, flags or workarounds.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope checks
+      options:
+        - label: This proposal does not require LLM calls, paid APIs, telemetry or mandatory accounts.
+          required: true
+        - label: This proposal does not claim to measure AI citations, rankings or AI-answer visibility.
+          required: true
+        - label: This proposal includes a verifiable evidence source (URL, HTTP response, header, selector or metric).
+          required: true
