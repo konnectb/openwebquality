@@ -199,6 +199,9 @@ def test_render_html_escapes_untrusted_content_and_shows_not_run():
     assert "Not run" in html_output
     assert "OpenWebQuality" in html_output
     assert "<style>" in html_output
+    assert "<main>" in html_output
+    assert 'role="progressbar"' in html_output
+    assert 'aria-valuenow=' in html_output
 
 
 def test_report_datetime_is_utc_iso():

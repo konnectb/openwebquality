@@ -327,7 +327,7 @@ def _module_card(module: ModuleResult) -> str:
         <span class="badge {badge_class}">{_e(_status_label(status))}</span>
       </div>
       {score_html}
-      <div class="coverage" aria-label="Checks executed: {coverage}%"><span style="width:{coverage}%"></span></div>
+      <div class="coverage" role="progressbar" aria-valuenow="{coverage}" aria-valuemin="0" aria-valuemax="100" aria-label="Checks executed: {coverage}%"><span style="width:{coverage}%"></span></div>
       <p class="module-summary">{_e(module.summary)}</p>
       <div class="module-meta">
         <span class="meta-pill">{module.checks_run}/{module.checks_total} checks</span>
@@ -528,6 +528,7 @@ def render_html(report: AuditReport) -> str:
       </div>
     </header>
 
+    <main>
     <section>
       <div class="callout">
         <span class="dot"></span>
@@ -581,6 +582,7 @@ def render_html(report: AuditReport) -> str:
       <h2 style="margin-top:18px;font-size:15px">Coverage notes</h2>
       {coverage_html}
     </section>
+    </main>
 
     <footer>
       <span><strong>OpenWebQuality</strong> {_e(report.tool_version)} · MIT License · Generated locally</span>
