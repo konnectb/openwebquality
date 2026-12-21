@@ -1,0 +1,553 @@
+{
+  "schema_version": "1.0",
+  "tool_version": "0.1.0",
+  "generated_at": "2026-12-21T20:43:49Z",
+  "target": "https://example.com/",
+  "final_url": "https://example.com/",
+  "pages": [
+    {
+      "url": "https://example.com/",
+      "final_url": "https://example.com/",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 577,
+      "content_sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+      "elapsed_ms": 328,
+      "truncated": false,
+      "redirects": [],
+      "error": null
+    }
+  ],
+  "overall": {
+    "score": 75,
+    "grade": "C",
+    "coverage_percent": 100,
+    "is_partial": false,
+    "scored_modules": [
+      "technical_seo",
+      "ai_readiness",
+      "structured_data",
+      "accessibility",
+      "performance",
+      "security"
+    ],
+    "partial_modules": [],
+    "not_run_modules": [],
+    "note": "Score based on all 6 completed modules."
+  },
+  "modules": [
+    {
+      "module": "technical_seo",
+      "name": "Technical SEO",
+      "status": "completed",
+      "score": 51,
+      "coverage_percent": 100,
+      "checks_total": 10,
+      "checks_run": 10,
+      "summary": "Completed (10/10 checks): 1 high, 3 medium, 1 low.",
+      "severity_counts": {
+        "critical": 0,
+        "high": 1,
+        "medium": 3,
+        "low": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "rule_id": "seo_h1_missing",
+          "module": "technical_seo",
+          "severity": "high",
+          "title": "High: Missing H1 heading",
+          "message": "A clear H1 gives users and crawlers the main topic of the page.",
+          "how_to_fix": "Add one visible, descriptive H1 that matches search intent.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {}
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        },
+        {
+          "rule_id": "seo_canonical_missing",
+          "module": "technical_seo",
+          "severity": "medium",
+          "title": "Medium: Missing canonical URL",
+          "message": "A canonical URL tells search engines which URL should be indexed.",
+          "how_to_fix": "Add <link rel=\"canonical\" href=\"https://...\"> with an absolute URL.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {}
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        },
+        {
+          "rule_id": "seo_meta_description_missing",
+          "module": "technical_seo",
+          "severity": "medium",
+          "title": "Medium: Missing meta description",
+          "message": "A meta description helps search and answer engines summarize the page.",
+          "how_to_fix": "Add a unique meta description that explains the offer and the audience.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {}
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        },
+        {
+          "rule_id": "seo_robots_unavailable",
+          "module": "technical_seo",
+          "severity": "medium",
+          "title": "Medium: robots.txt is missing or unavailable",
+          "message": "robots.txt communicates crawl rules and sitemap location to crawlers.",
+          "how_to_fix": "Serve a valid /robots.txt with HTTP 200 and declare your sitemap.",
+          "instances": [
+            {
+              "url": "https://example.com/robots.txt",
+              "evidence": {
+                "status_code": 404
+              }
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        },
+        {
+          "rule_id": "seo_sitemap_missing",
+          "module": "technical_seo",
+          "severity": "low",
+          "title": "Low: No XML sitemap found",
+          "message": "A sitemap helps crawlers discover important pages.",
+          "how_to_fix": "Generate /sitemap.xml with canonical URLs and list it in robots.txt.",
+          "instances": [
+            {
+              "url": "https://example.com/sitemap.xml",
+              "evidence": {
+                "status_code": 404
+              }
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        }
+      ],
+      "notes": []
+    },
+    {
+      "module": "ai_readiness",
+      "name": "AI Search Readiness",
+      "status": "completed",
+      "score": 73,
+      "coverage_percent": 100,
+      "checks_total": 5,
+      "checks_run": 5,
+      "summary": "Completed (5/5 checks): 1 high, 1 medium, 1 info.",
+      "severity_counts": {
+        "critical": 0,
+        "high": 1,
+        "medium": 1,
+        "low": 0,
+        "info": 1
+      },
+      "findings": [
+        {
+          "rule_id": "ai_content_requires_javascript",
+          "module": "ai_readiness",
+          "severity": "high",
+          "title": "High: Main content requires JavaScript",
+          "message": "Most AI crawlers do not execute JavaScript. Content that appears only after rendering may be invisible to them.",
+          "how_to_fix": "Server-render the main copy and key headings in the initial HTML response.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {
+                "served_text_chars": 171,
+                "rendered_text_chars": 911,
+                "rendered_final_url": "https://example.com/"
+              }
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        },
+        {
+          "rule_id": "ai_thin_content",
+          "module": "ai_readiness",
+          "severity": "medium",
+          "title": "Medium: Thin server-rendered text content",
+          "message": "The served HTML contains very little visible text for crawlers and answer engines to quote.",
+          "how_to_fix": "Add substantive, well-structured copy with clear headings and direct answers on the page.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {
+                "served_text_chars": 171
+              }
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        },
+        {
+          "rule_id": "ai_llms_txt_missing",
+          "module": "ai_readiness",
+          "severity": "info",
+          "title": "Info: No llms.txt file found (optional)",
+          "message": "llms.txt is an emerging, optional convention for guiding AI systems to key content. It is not required and is not an official ranking factor.",
+          "how_to_fix": "Optionally publish /llms.txt (Markdown) with concise links to your most useful pages.",
+          "instances": [
+            {
+              "url": "https://example.com/llms.txt",
+              "evidence": {
+                "status_code": 404,
+                "soft_404": false
+              }
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        }
+      ],
+      "notes": [
+        "Scope: AI search READINESS only (access, parsing and quotable content). This does not measure citations, rankings or visibility in AI answers.",
+        "Live bot probes retry once after transient 429/502/503/504 responses."
+      ]
+    },
+    {
+      "module": "structured_data",
+      "name": "Structured Data",
+      "status": "completed",
+      "score": 91,
+      "coverage_percent": 100,
+      "checks_total": 4,
+      "checks_run": 4,
+      "summary": "Completed (4/4 checks): 1 medium.",
+      "severity_counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 0,
+        "info": 0
+      },
+      "findings": [
+        {
+          "rule_id": "sd_jsonld_missing",
+          "module": "structured_data",
+          "severity": "medium",
+          "title": "Medium: No JSON-LD structured data",
+          "message": "Structured data helps search engines and AI systems understand the business, page and offers.",
+          "how_to_fix": "Add valid JSON-LD for WebSite, Organization and the most specific business type (for example ProfessionalService or LocalBusiness).",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {}
+            }
+          ],
+          "affected_count": 1,
+          "references": [
+            "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+          ]
+        }
+      ],
+      "notes": [
+        "No JSON-LD blocks were found; schema type and field checks had nothing to validate."
+      ]
+    },
+    {
+      "module": "accessibility",
+      "name": "Accessibility",
+      "status": "completed",
+      "score": 73,
+      "coverage_percent": 100,
+      "checks_total": 7,
+      "checks_run": 7,
+      "summary": "Completed (7/7 checks): 3 medium.",
+      "severity_counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 3,
+        "low": 0,
+        "info": 0
+      },
+      "findings": [
+        {
+          "rule_id": "a11y_axe_landmark-one-main",
+          "module": "accessibility",
+          "severity": "medium",
+          "title": "Medium: axe-core: Document should have one main landmark",
+          "message": "Ensure the document has a main landmark",
+          "how_to_fix": "Review the affected elements and apply the guidance from the Deque axe rule.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {
+                "target": [
+                  "html"
+                ],
+                "html": "<html lang=\"en\">",
+                "failure": "Fix all of the following:\n  Document does not have a main landmark"
+              }
+            }
+          ],
+          "affected_count": 1,
+          "references": [
+            "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI"
+          ]
+        },
+        {
+          "rule_id": "a11y_axe_page-has-heading-one",
+          "module": "accessibility",
+          "severity": "medium",
+          "title": "Medium: axe-core: Page should contain a level-one heading",
+          "message": "Ensure that the page, or at least one of its frames contains a level-one heading",
+          "how_to_fix": "Review the affected elements and apply the guidance from the Deque axe rule.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {
+                "target": [
+                  "html"
+                ],
+                "html": "<html lang=\"en\">",
+                "failure": "Fix all of the following:\n  Page must have a level-one heading"
+              }
+            }
+          ],
+          "affected_count": 1,
+          "references": [
+            "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI"
+          ]
+        },
+        {
+          "rule_id": "a11y_axe_region",
+          "module": "accessibility",
+          "severity": "medium",
+          "title": "Medium: axe-core: All page content should be contained by landmarks",
+          "message": "Ensure all page content is contained by landmarks",
+          "how_to_fix": "Review the affected elements and apply the guidance from the Deque axe rule.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {
+                "target": [
+                  "p[lang=\"en\"]"
+                ],
+                "html": "<p lang=\"en\">This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</p>",
+                "failure": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              }
+            },
+            {
+              "url": "https://example.com/",
+              "evidence": {
+                "target": [
+                  "p[lang=\"ar\"]"
+                ],
+                "html": "<p lang=\"ar\" dir=\"rtl\">هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.</p>",
+                "failure": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              }
+            },
+            {
+              "url": "https://example.com/",
+              "evidence": {
+                "target": [
+                  "p[lang=\"zh\"]"
+                ],
+                "html": "<p lang=\"zh\">该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。</p>",
+                "failure": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              }
+            },
+            {
+              "url": "https://example.com/",
+              "evidence": {
+                "target": [
+                  "p[lang=\"fr\"]"
+                ],
+                "html": "<p lang=\"fr\">L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable.  Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.</p>",
+                "failure": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              }
+            },
+            {
+              "url": "https://example.com/",
+              "evidence": {
+                "target": [
+                  "p[lang=\"ru\"]"
+                ],
+                "html": "<p lang=\"ru\">Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.</p>",
+                "failure": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              }
+            }
+          ],
+          "affected_count": 7,
+          "references": [
+            "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI"
+          ]
+        }
+      ],
+      "notes": [
+        "axe-core scan covers the main page in a desktop viewport only."
+      ]
+    },
+    {
+      "module": "performance",
+      "name": "Performance",
+      "status": "completed",
+      "score": 100,
+      "coverage_percent": 100,
+      "checks_total": 1,
+      "checks_run": 1,
+      "summary": "Completed (1/1 checks): Lighthouse mobile performance score 100/100, 0 findings.",
+      "severity_counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0
+      },
+      "findings": [],
+      "notes": [
+        "Lighthouse mobile audit on the main page only; lab data, not real-user field data.",
+        "Single Lighthouse run: lab scores can vary between runs due to network and host load. Use --lighthouse-runs 3 (or 5) for a median, or disable performance and track field data separately."
+      ]
+    },
+    {
+      "module": "security",
+      "name": "Basic Security",
+      "status": "completed",
+      "score": 70,
+      "coverage_percent": 100,
+      "checks_total": 9,
+      "checks_run": 9,
+      "summary": "Completed (9/9 checks): 2 medium, 3 low, 1 info.",
+      "severity_counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 2,
+        "low": 3,
+        "info": 1
+      },
+      "findings": [
+        {
+          "rule_id": "sec_csp_missing",
+          "module": "security",
+          "severity": "medium",
+          "title": "Medium: Missing Content-Security-Policy",
+          "message": "CSP reduces the impact of script injection and unwanted third-party resources.",
+          "how_to_fix": "Define a Content-Security-Policy that allows only the sources you need.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {}
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        },
+        {
+          "rule_id": "sec_hsts_missing",
+          "module": "security",
+          "severity": "medium",
+          "title": "Medium: Missing HSTS header",
+          "message": "Strict-Transport-Security tells browsers to always use HTTPS for this host.",
+          "how_to_fix": "Add Strict-Transport-Security with a long max-age once HTTPS is stable on all subdomains.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {}
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        },
+        {
+          "rule_id": "sec_frame_protection_missing",
+          "module": "security",
+          "severity": "low",
+          "title": "Low: No clickjacking protection",
+          "message": "The page can be framed by other sites, which enables clickjacking.",
+          "how_to_fix": "Add CSP frame-ancestors 'none' (preferred) or X-Frame-Options: DENY.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {}
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        },
+        {
+          "rule_id": "sec_referrer_policy_missing",
+          "module": "security",
+          "severity": "low",
+          "title": "Low: Missing Referrer-Policy header",
+          "message": "A referrer policy limits how much URL data is sent to other sites.",
+          "how_to_fix": "Add Referrer-Policy: strict-origin-when-cross-origin or a stricter policy.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {}
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        },
+        {
+          "rule_id": "sec_x_content_type_options_missing",
+          "module": "security",
+          "severity": "low",
+          "title": "Low: Missing X-Content-Type-Options: nosniff",
+          "message": "Without nosniff, browsers may guess content types and run files unexpectedly.",
+          "how_to_fix": "Add the header X-Content-Type-Options: nosniff to all responses.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {
+                "value": null
+              }
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        },
+        {
+          "rule_id": "sec_permissions_policy_missing",
+          "module": "security",
+          "severity": "info",
+          "title": "Info: Missing Permissions-Policy header (recommended)",
+          "message": "Permissions-Policy restricts access to browser features such as camera, microphone and geolocation.",
+          "how_to_fix": "Add a Permissions-Policy that disables features the site does not use.",
+          "instances": [
+            {
+              "url": "https://example.com/",
+              "evidence": {}
+            }
+          ],
+          "affected_count": 1,
+          "references": []
+        }
+      ],
+      "notes": [
+        "Scope: basic configuration review of the main page only. This is not a vulnerability scan or penetration test."
+      ]
+    }
+  ],
+  "comparison": null,
+  "options": {
+    "max_pages": 1,
+    "timeout": 20.0,
+    "delay": 0.5,
+    "allow_private": false,
+    "owner_authorized": false,
+    "render": "auto",
+    "lighthouse": "auto",
+    "lighthouse_runs": 1,
+    "check_links": 10,
+    "user_agent": "OpenWebQuality/0.1.0 (read-only web quality audit bot)"
+  }
+}

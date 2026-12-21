@@ -1,0 +1,851 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "OpenWebQuality",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "seo_h1_missing",
+              "shortDescription": {
+                "text": "High: Missing H1 heading"
+              },
+              "fullDescription": {
+                "text": "A clear H1 gives users and crawlers the main topic of the page."
+              },
+              "help": {
+                "text": "Add one visible, descriptive H1 that matches search intent."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "severity": "high",
+                "module": "technical_seo",
+                "tags": [
+                  "web-quality",
+                  "technical_seo"
+                ]
+              }
+            },
+            {
+              "id": "seo_canonical_missing",
+              "shortDescription": {
+                "text": "Medium: Missing canonical URL"
+              },
+              "fullDescription": {
+                "text": "A canonical URL tells search engines which URL should be indexed."
+              },
+              "help": {
+                "text": "Add <link rel=\"canonical\" href=\"https://...\"> with an absolute URL."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "module": "technical_seo",
+                "tags": [
+                  "web-quality",
+                  "technical_seo"
+                ]
+              }
+            },
+            {
+              "id": "seo_meta_description_missing",
+              "shortDescription": {
+                "text": "Medium: Missing meta description"
+              },
+              "fullDescription": {
+                "text": "A meta description helps search and answer engines summarize the page."
+              },
+              "help": {
+                "text": "Add a unique meta description that explains the offer and the audience."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "module": "technical_seo",
+                "tags": [
+                  "web-quality",
+                  "technical_seo"
+                ]
+              }
+            },
+            {
+              "id": "seo_robots_unavailable",
+              "shortDescription": {
+                "text": "Medium: robots.txt is missing or unavailable"
+              },
+              "fullDescription": {
+                "text": "robots.txt communicates crawl rules and sitemap location to crawlers."
+              },
+              "help": {
+                "text": "Serve a valid /robots.txt with HTTP 200 and declare your sitemap."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "module": "technical_seo",
+                "tags": [
+                  "web-quality",
+                  "technical_seo"
+                ]
+              }
+            },
+            {
+              "id": "seo_sitemap_missing",
+              "shortDescription": {
+                "text": "Low: No XML sitemap found"
+              },
+              "fullDescription": {
+                "text": "A sitemap helps crawlers discover important pages."
+              },
+              "help": {
+                "text": "Generate /sitemap.xml with canonical URLs and list it in robots.txt."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "severity": "low",
+                "module": "technical_seo",
+                "tags": [
+                  "web-quality",
+                  "technical_seo"
+                ]
+              }
+            },
+            {
+              "id": "ai_content_requires_javascript",
+              "shortDescription": {
+                "text": "High: Main content requires JavaScript"
+              },
+              "fullDescription": {
+                "text": "Most AI crawlers do not execute JavaScript. Content that appears only after rendering may be invisible to them."
+              },
+              "help": {
+                "text": "Server-render the main copy and key headings in the initial HTML response."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "severity": "high",
+                "module": "ai_readiness",
+                "tags": [
+                  "web-quality",
+                  "ai_readiness"
+                ]
+              }
+            },
+            {
+              "id": "ai_thin_content",
+              "shortDescription": {
+                "text": "Medium: Thin server-rendered text content"
+              },
+              "fullDescription": {
+                "text": "The served HTML contains very little visible text for crawlers and answer engines to quote."
+              },
+              "help": {
+                "text": "Add substantive, well-structured copy with clear headings and direct answers on the page."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "module": "ai_readiness",
+                "tags": [
+                  "web-quality",
+                  "ai_readiness"
+                ]
+              }
+            },
+            {
+              "id": "ai_llms_txt_missing",
+              "shortDescription": {
+                "text": "Info: No llms.txt file found (optional)"
+              },
+              "fullDescription": {
+                "text": "llms.txt is an emerging, optional convention for guiding AI systems to key content. It is not required and is not an official ranking factor."
+              },
+              "help": {
+                "text": "Optionally publish /llms.txt (Markdown) with concise links to your most useful pages."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "severity": "info",
+                "module": "ai_readiness",
+                "tags": [
+                  "web-quality",
+                  "ai_readiness"
+                ]
+              }
+            },
+            {
+              "id": "sd_jsonld_missing",
+              "shortDescription": {
+                "text": "Medium: No JSON-LD structured data"
+              },
+              "fullDescription": {
+                "text": "Structured data helps search engines and AI systems understand the business, page and offers."
+              },
+              "help": {
+                "text": "Add valid JSON-LD for WebSite, Organization and the most specific business type (for example ProfessionalService or LocalBusiness)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "module": "structured_data",
+                "tags": [
+                  "web-quality",
+                  "structured_data"
+                ]
+              },
+              "helpUri": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+            },
+            {
+              "id": "a11y_axe_landmark-one-main",
+              "shortDescription": {
+                "text": "Medium: axe-core: Document should have one main landmark"
+              },
+              "fullDescription": {
+                "text": "Ensure the document has a main landmark"
+              },
+              "help": {
+                "text": "Review the affected elements and apply the guidance from the Deque axe rule."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "module": "accessibility",
+                "tags": [
+                  "web-quality",
+                  "accessibility"
+                ]
+              },
+              "helpUri": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI"
+            },
+            {
+              "id": "a11y_axe_page-has-heading-one",
+              "shortDescription": {
+                "text": "Medium: axe-core: Page should contain a level-one heading"
+              },
+              "fullDescription": {
+                "text": "Ensure that the page, or at least one of its frames contains a level-one heading"
+              },
+              "help": {
+                "text": "Review the affected elements and apply the guidance from the Deque axe rule."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "module": "accessibility",
+                "tags": [
+                  "web-quality",
+                  "accessibility"
+                ]
+              },
+              "helpUri": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI"
+            },
+            {
+              "id": "a11y_axe_region",
+              "shortDescription": {
+                "text": "Medium: axe-core: All page content should be contained by landmarks"
+              },
+              "fullDescription": {
+                "text": "Ensure all page content is contained by landmarks"
+              },
+              "help": {
+                "text": "Review the affected elements and apply the guidance from the Deque axe rule."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "module": "accessibility",
+                "tags": [
+                  "web-quality",
+                  "accessibility"
+                ]
+              },
+              "helpUri": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI"
+            },
+            {
+              "id": "sec_csp_missing",
+              "shortDescription": {
+                "text": "Medium: Missing Content-Security-Policy"
+              },
+              "fullDescription": {
+                "text": "CSP reduces the impact of script injection and unwanted third-party resources."
+              },
+              "help": {
+                "text": "Define a Content-Security-Policy that allows only the sources you need."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "module": "security",
+                "tags": [
+                  "web-quality",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "sec_hsts_missing",
+              "shortDescription": {
+                "text": "Medium: Missing HSTS header"
+              },
+              "fullDescription": {
+                "text": "Strict-Transport-Security tells browsers to always use HTTPS for this host."
+              },
+              "help": {
+                "text": "Add Strict-Transport-Security with a long max-age once HTTPS is stable on all subdomains."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "module": "security",
+                "tags": [
+                  "web-quality",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "sec_frame_protection_missing",
+              "shortDescription": {
+                "text": "Low: No clickjacking protection"
+              },
+              "fullDescription": {
+                "text": "The page can be framed by other sites, which enables clickjacking."
+              },
+              "help": {
+                "text": "Add CSP frame-ancestors 'none' (preferred) or X-Frame-Options: DENY."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "severity": "low",
+                "module": "security",
+                "tags": [
+                  "web-quality",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "sec_referrer_policy_missing",
+              "shortDescription": {
+                "text": "Low: Missing Referrer-Policy header"
+              },
+              "fullDescription": {
+                "text": "A referrer policy limits how much URL data is sent to other sites."
+              },
+              "help": {
+                "text": "Add Referrer-Policy: strict-origin-when-cross-origin or a stricter policy."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "severity": "low",
+                "module": "security",
+                "tags": [
+                  "web-quality",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "sec_x_content_type_options_missing",
+              "shortDescription": {
+                "text": "Low: Missing X-Content-Type-Options: nosniff"
+              },
+              "fullDescription": {
+                "text": "Without nosniff, browsers may guess content types and run files unexpectedly."
+              },
+              "help": {
+                "text": "Add the header X-Content-Type-Options: nosniff to all responses."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "severity": "low",
+                "module": "security",
+                "tags": [
+                  "web-quality",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "sec_permissions_policy_missing",
+              "shortDescription": {
+                "text": "Info: Missing Permissions-Policy header (recommended)"
+              },
+              "fullDescription": {
+                "text": "Permissions-Policy restricts access to browser features such as camera, microphone and geolocation."
+              },
+              "help": {
+                "text": "Add a Permissions-Policy that disables features the site does not use."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "severity": "info",
+                "module": "security",
+                "tags": [
+                  "web-quality",
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "openwebquality/audit"
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "endTimeUtc": "2026-12-21T20:43:49Z"
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "seo_h1_missing",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "High: Missing H1 heading. A clear H1 gives users and crawlers the main topic of the page. How to fix: Add one visible, descriptive H1 that matches search intent. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "module": "technical_seo",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "seo_canonical_missing",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Medium: Missing canonical URL. A canonical URL tells search engines which URL should be indexed. How to fix: Add <link rel=\"canonical\" href=\"https://...\"> with an absolute URL. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "module": "technical_seo",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "seo_meta_description_missing",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Medium: Missing meta description. A meta description helps search and answer engines summarize the page. How to fix: Add a unique meta description that explains the offer and the audience. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "module": "technical_seo",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "seo_robots_unavailable",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Medium: robots.txt is missing or unavailable. robots.txt communicates crawl rules and sitemap location to crawlers. How to fix: Serve a valid /robots.txt with HTTP 200 and declare your sitemap. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/robots.txt"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "module": "technical_seo",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "seo_sitemap_missing",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "Low: No XML sitemap found. A sitemap helps crawlers discover important pages. How to fix: Generate /sitemap.xml with canonical URLs and list it in robots.txt. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/sitemap.xml"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "low",
+            "module": "technical_seo",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "ai_content_requires_javascript",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "High: Main content requires JavaScript. Most AI crawlers do not execute JavaScript. Content that appears only after rendering may be invisible to them. How to fix: Server-render the main copy and key headings in the initial HTML response. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "module": "ai_readiness",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "ai_thin_content",
+          "ruleIndex": 6,
+          "level": "warning",
+          "message": {
+            "text": "Medium: Thin server-rendered text content. The served HTML contains very little visible text for crawlers and answer engines to quote. How to fix: Add substantive, well-structured copy with clear headings and direct answers on the page. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "module": "ai_readiness",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "ai_llms_txt_missing",
+          "ruleIndex": 7,
+          "level": "note",
+          "message": {
+            "text": "Info: No llms.txt file found (optional). llms.txt is an emerging, optional convention for guiding AI systems to key content. It is not required and is not an official ranking factor. How to fix: Optionally publish /llms.txt (Markdown) with concise links to your most useful pages. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/llms.txt"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "info",
+            "module": "ai_readiness",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "sd_jsonld_missing",
+          "ruleIndex": 8,
+          "level": "warning",
+          "message": {
+            "text": "Medium: No JSON-LD structured data. Structured data helps search engines and AI systems understand the business, page and offers. How to fix: Add valid JSON-LD for WebSite, Organization and the most specific business type (for example ProfessionalService or LocalBusiness). (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "module": "structured_data",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "a11y_axe_landmark-one-main",
+          "ruleIndex": 9,
+          "level": "warning",
+          "message": {
+            "text": "Medium: axe-core: Document should have one main landmark. Ensure the document has a main landmark How to fix: Review the affected elements and apply the guidance from the Deque axe rule. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "module": "accessibility",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "a11y_axe_page-has-heading-one",
+          "ruleIndex": 10,
+          "level": "warning",
+          "message": {
+            "text": "Medium: axe-core: Page should contain a level-one heading. Ensure that the page, or at least one of its frames contains a level-one heading How to fix: Review the affected elements and apply the guidance from the Deque axe rule. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "module": "accessibility",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "a11y_axe_region",
+          "ruleIndex": 11,
+          "level": "warning",
+          "message": {
+            "text": "Medium: axe-core: All page content should be contained by landmarks. Ensure all page content is contained by landmarks How to fix: Review the affected elements and apply the guidance from the Deque axe rule. (Affected: 7)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "module": "accessibility",
+            "affected_count": 7
+          }
+        },
+        {
+          "ruleId": "sec_csp_missing",
+          "ruleIndex": 12,
+          "level": "warning",
+          "message": {
+            "text": "Medium: Missing Content-Security-Policy. CSP reduces the impact of script injection and unwanted third-party resources. How to fix: Define a Content-Security-Policy that allows only the sources you need. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "module": "security",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "sec_hsts_missing",
+          "ruleIndex": 13,
+          "level": "warning",
+          "message": {
+            "text": "Medium: Missing HSTS header. Strict-Transport-Security tells browsers to always use HTTPS for this host. How to fix: Add Strict-Transport-Security with a long max-age once HTTPS is stable on all subdomains. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "module": "security",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "sec_frame_protection_missing",
+          "ruleIndex": 14,
+          "level": "note",
+          "message": {
+            "text": "Low: No clickjacking protection. The page can be framed by other sites, which enables clickjacking. How to fix: Add CSP frame-ancestors 'none' (preferred) or X-Frame-Options: DENY. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "low",
+            "module": "security",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "sec_referrer_policy_missing",
+          "ruleIndex": 15,
+          "level": "note",
+          "message": {
+            "text": "Low: Missing Referrer-Policy header. A referrer policy limits how much URL data is sent to other sites. How to fix: Add Referrer-Policy: strict-origin-when-cross-origin or a stricter policy. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "low",
+            "module": "security",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "sec_x_content_type_options_missing",
+          "ruleIndex": 16,
+          "level": "note",
+          "message": {
+            "text": "Low: Missing X-Content-Type-Options: nosniff. Without nosniff, browsers may guess content types and run files unexpectedly. How to fix: Add the header X-Content-Type-Options: nosniff to all responses. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "low",
+            "module": "security",
+            "affected_count": 1
+          }
+        },
+        {
+          "ruleId": "sec_permissions_policy_missing",
+          "ruleIndex": 17,
+          "level": "note",
+          "message": {
+            "text": "Info: Missing Permissions-Policy header (recommended). Permissions-Policy restricts access to browser features such as camera, microphone and geolocation. How to fix: Add a Permissions-Policy that disables features the site does not use. (Affected: 1)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://example.com/"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "info",
+            "module": "security",
+            "affected_count": 1
+          }
+        }
+      ],
+      "properties": {
+        "target": "https://example.com/",
+        "final_url": "https://example.com/",
+        "overall_score": 75,
+        "grade": "C",
+        "coverage_percent": 100,
+        "is_partial": false,
+        "schema_version": "1.0",
+        "generated_at": "2026-12-21T20:43:49Z"
+      }
+    }
+  ]
+}

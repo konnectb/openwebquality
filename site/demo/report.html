@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="OpenWebQuality 0.1.0">
+  <title>OpenWebQuality report — example.com</title>
+  <style>:root {
+  --bg: #060e1a;
+  --bg-2: #0a1729;
+  --panel: rgba(255, 255, 255, 0.045);
+  --panel-strong: rgba(255, 255, 255, 0.07);
+  --line: rgba(160, 190, 230, 0.14);
+  --line-strong: rgba(160, 190, 230, 0.26);
+  --text: #eef3fb;
+  --muted: #9fb0c8;
+  --faint: #7488a4;
+  --blue: #3b82f6;
+  --cyan: #38d6ee;
+  --silver: #c7d3e6;
+  --ok: #39d3a0;
+  --warn: #f6c453;
+  --bad: #ff6b81;
+  --critical: #ff5470;
+  --high: #ff8a4c;
+  --medium: #f6c453;
+  --low: #58a6ff;
+  --info: #8fa3bd;
+  --radius: 18px;
+  --font: "Inter", "Segoe UI", "Helvetica Neue", Arial, system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Code", Consolas, "SFMono-Regular", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(56, 214, 238, 0.13), transparent 60%),
+    radial-gradient(900px 600px at -10% 10%, rgba(59, 130, 246, 0.16), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 45%, var(--bg) 100%);
+  background-attachment: fixed;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 40px 0 64px;
+}
+
+/* Hero */
+.hero {
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 34px 36px 32px;
+  background:
+    linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(56, 214, 238, 0.04) 45%, rgba(255, 255, 255, 0.02)),
+    rgba(9, 20, 37, 0.82);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -80px -140px auto;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(56, 214, 238, 0.18), transparent 65%);
+  pointer-events: none;
+}
+
+.brandbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  color: #04101f;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 24px rgba(56, 214, 238, 0.28);
+}
+
+.brand-name {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-size: 15px;
+}
+
+.brand-version {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--faint);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.hero .target-url {
+  margin: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--silver);
+  overflow-wrap: anywhere;
+}
+
+.hero .meta {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--silver);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chip.ok { border-color: rgba(57, 211, 160, 0.35); color: #9bf0d3; }
+.chip.warn { border-color: rgba(246, 196, 83, 0.38); color: #ffe3a1; }
+.chip.muted { color: var(--muted); }
+
+/* Score card */
+.score-card {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px 22px 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  text-align: center;
+}
+
+.score-ring {
+  --value: 0;
+  width: 172px;
+  height: 172px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: conic-gradient(var(--cyan) calc(var(--value) * 1%), rgba(255, 255, 255, 0.08) 0);
+  display: grid;
+  place-items: center;
+  position: relative;
+  box-shadow: 0 0 44px rgba(56, 214, 238, 0.16);
+}
+
+.score-ring::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: #0a1729;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.score-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-value {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.score-max {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.score-card.no-score .score-ring {
+  background: conic-gradient(rgba(160, 190, 230, 0.25) 100%, transparent 0);
+  box-shadow: none;
+}
+
+.grade {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.score-note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: var(--faint);
+  line-height: 1.45;
+}
+
+/* Sections */
+section { margin-top: 34px; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--faint);
+  font-size: 12.5px;
+}
+
+.callout {
+  border: 1px solid rgba(56, 214, 238, 0.25);
+  background: linear-gradient(135deg, rgba(56, 214, 238, 0.09), rgba(59, 130, 246, 0.05));
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  color: var(--silver);
+  font-size: 13.5px;
+}
+
+.callout strong { color: var(--text); }
+.callout .dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 7px;
+  background: var(--cyan);
+  box-shadow: 0 0 12px rgba(56, 214, 238, 0.7);
+}
+
+/* Module cards */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.module-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 20px 16px;
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.module-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.module-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.badge.completed { color: #9bf0d3; border-color: rgba(57, 211, 160, 0.35); background: rgba(57, 211, 160, 0.08); }
+.badge.partial { color: #ffe3a1; border-color: rgba(246, 196, 83, 0.4); background: rgba(246, 196, 83, 0.08); }
+.badge.not_run { color: var(--muted); background: rgba(255, 255, 255, 0.04); }
+.badge.sev-critical { color: #ffc2cc; border-color: rgba(255, 84, 112, 0.45); background: rgba(255, 84, 112, 0.12); }
+.badge.sev-high { color: #ffd0b5; border-color: rgba(255, 138, 76, 0.45); background: rgba(255, 138, 76, 0.12); }
+.badge.sev-medium { color: #ffe6a8; border-color: rgba(246, 196, 83, 0.42); background: rgba(246, 196, 83, 0.1); }
+.badge.sev-low { color: #c2dcff; border-color: rgba(88, 166, 255, 0.42); background: rgba(88, 166, 255, 0.1); }
+.badge.sev-info { color: #d3ddea; border-color: rgba(143, 163, 189, 0.38); background: rgba(143, 163, 189, 0.1); }
+
+.module-score-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.module-score {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.module-score.na { color: var(--faint); font-size: 24px; }
+
+.module-score-unit {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--faint);
+}
+
+.coverage {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.coverage > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+}
+
+.module-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.module-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.meta-pill {
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+details.notes {
+  font-size: 12px;
+  color: var(--faint);
+}
+
+details.notes summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 11.5px;
+  user-select: none;
+}
+
+details.notes ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  line-height: 1.5;
+}
+
+/* Findings */
+.finding-group { margin-bottom: 22px; }
+
+.finding-group > h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+details.finding {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--info);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+details.finding.sev-critical { border-left-color: var(--critical); }
+details.finding.sev-high { border-left-color: var(--high); }
+details.finding.sev-medium { border-left-color: var(--medium); }
+details.finding.sev-low { border-left-color: var(--low); }
+details.finding.sev-info { border-left-color: var(--info); }
+
+details.finding > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+details.finding > summary::-webkit-details-marker { display: none; }
+
+.finding-title {
+  font-weight: 650;
+  font-size: 14px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.affected {
+  font-size: 11.5px;
+  color: var(--faint);
+  font-family: var(--mono);
+}
+
+.finding-body {
+  padding: 2px 16px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--silver);
+  font-size: 13px;
+}
+
+.finding-body p { margin: 12px 0 0; }
+
+.fix {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 214, 238, 0.2);
+  background: rgba(56, 214, 238, 0.055);
+}
+
+.fix strong {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 4px;
+}
+
+.fix p { margin: 0; }
+
+.evidence-list { margin-top: 12px; display: grid; gap: 8px; }
+
+.instance {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(2, 8, 18, 0.55);
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.instance .inst-url {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--silver);
+  overflow-wrap: anywhere;
+  margin-bottom: 6px;
+}
+
+.instance pre {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #b9c9de;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.more-instances { font-size: 11.5px; color: var(--faint); margin: 2px 0 0; }
+
+.refs { margin: 10px 0 0; font-size: 12px; color: var(--faint); }
+
+/* Comparison */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.stat .label {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.stat .value {
+  font-size: 24px;
+  font-weight: 750;
+  margin-top: 3px;
+}
+
+/* Tables */
+.table-wrap {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+th, td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+tr:last-child td { border-bottom: none; }
+
+td.mono, span.mono {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.status-200 { color: #9bf0d3; }
+.status-error { color: #ffb5c0; }
+
+/* Method */
+.method {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  background: rgba(255, 255, 255, 0.028);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.method h2 { margin: 0 0 10px; color: var(--text); font-size: 18px; }
+.method ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.65; }
+.method code { font-family: var(--mono); font-size: 11.5px; color: var(--silver); }
+
+.empty {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  padding: 26px;
+  text-align: center;
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 42px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  justify-content: space-between;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+
+footer strong { color: var(--muted); }
+
+@media (max-width: 860px) {
+  .hero { padding: 24px 20px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .score-card { max-width: 360px; margin: 0 auto; }
+  .wrap { width: min(100% - 24px, 1180px); padding-top: 22px; }
+}
+
+@media print {
+  body { background: #fff; color: #111; }
+  .hero, .module-card, .finding, .method, .table-wrap, .stat { background: #fff; color: #111; box-shadow: none; }
+  .hero h1, .brand-name, .module-name, .finding-title, .method h2 { color: #111; }
+  details.finding > summary { cursor: default; }
+  a { color: #1d4ed8; }
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brandbar">
+        <span class="brand-mark">OW</span>
+        <span class="brand-name">OpenWebQuality</span>
+        <span class="brand-version">v0.1.0</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Web quality &amp; AI search readiness report</p>
+          <h1>example.com</h1>
+          <p class="target-url"><a href="https://example.com/" rel="noopener noreferrer">https://example.com/</a></p>
+          <p class="meta">Generated 2026-12-21T20:43:49Z · 1 page(s) audited · Read-only audit</p>
+          <div class="chips"><span class="chip ok">6 of 6 modules fully scored</span><span class="chip">Coverage 100%</span><span class="chip">Schema v1.0</span></div>
+        </div>
+        <div class="score-card">
+          <div class="score-ring" style="--value:75">
+            <div class="score-inner">
+              <span class="score-value">75</span>
+              <span class="score-max">out of 100</span>
+            </div>
+          </div>
+          <div class="grade">Grade C</div>
+          <p class="score-note">Score based on all 6 completed modules.</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+    <section>
+      <div class="callout">
+        <span class="dot"></span>
+        <div><strong>AI Search Readiness is not AI visibility.</strong> The AI module verifies whether AI crawlers
+        can access, parse and quote the content (robots rules per bot, live access probes, server-rendered text,
+        llms.txt). It does not measure citations, rankings or how often an AI answer mentions this site.</div>
+      </div>
+    </section>
+
+    
+
+    <section>
+      <div class="section-head">
+        <h2>Module overview</h2>
+        <p>Only fully completed modules count toward the overall score.</p>
+      </div>
+      <div class="module-grid">
+    <article class="module-card" id="module-technical_seo">
+      <div class="module-top">
+        <span class="module-name">Technical SEO</span>
+        <span class="badge completed">Completed</span>
+      </div>
+      <div class="module-score-row"><span class="module-score">51</span><span class="module-score-unit">/ 100 · weighted</span></div>
+      <div class="coverage" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Checks executed: 100%"><span style="width:100%"></span></div>
+      <p class="module-summary">Completed (10/10 checks): 1 high, 3 medium, 1 low.</p>
+      <div class="module-meta">
+        <span class="meta-pill">10/10 checks</span>
+        <span class="meta-pill">100% coverage</span>
+        <span class="meta-pill">5 affected</span>
+      </div>
+      <div class="module-meta"><span class="badge sev-high">high 1</span><span class="badge sev-medium">medium 3</span><span class="badge sev-low">low 1</span></div>
+      
+    </article>
+    <article class="module-card" id="module-ai_readiness">
+      <div class="module-top">
+        <span class="module-name">AI Search Readiness</span>
+        <span class="badge completed">Completed</span>
+      </div>
+      <div class="module-score-row"><span class="module-score">73</span><span class="module-score-unit">/ 100 · weighted</span></div>
+      <div class="coverage" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Checks executed: 100%"><span style="width:100%"></span></div>
+      <p class="module-summary">Completed (5/5 checks): 1 high, 1 medium, 1 info.</p>
+      <div class="module-meta">
+        <span class="meta-pill">5/5 checks</span>
+        <span class="meta-pill">100% coverage</span>
+        <span class="meta-pill">3 affected</span>
+      </div>
+      <div class="module-meta"><span class="badge sev-high">high 1</span><span class="badge sev-medium">medium 1</span><span class="badge sev-info">info 1</span></div>
+      <details class="notes"><summary>Coverage notes (2)</summary><ul><li>Scope: AI search READINESS only (access, parsing and quotable content). This does not measure citations, rankings or visibility in AI answers.</li><li>Live bot probes retry once after transient 429/502/503/504 responses.</li></ul></details>
+    </article>
+    <article class="module-card" id="module-structured_data">
+      <div class="module-top">
+        <span class="module-name">Structured Data</span>
+        <span class="badge completed">Completed</span>
+      </div>
+      <div class="module-score-row"><span class="module-score">91</span><span class="module-score-unit">/ 100 · weighted</span></div>
+      <div class="coverage" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Checks executed: 100%"><span style="width:100%"></span></div>
+      <p class="module-summary">Completed (4/4 checks): 1 medium.</p>
+      <div class="module-meta">
+        <span class="meta-pill">4/4 checks</span>
+        <span class="meta-pill">100% coverage</span>
+        <span class="meta-pill">1 affected</span>
+      </div>
+      <div class="module-meta"><span class="badge sev-medium">medium 1</span></div>
+      <details class="notes"><summary>Coverage notes (1)</summary><ul><li>No JSON-LD blocks were found; schema type and field checks had nothing to validate.</li></ul></details>
+    </article>
+    <article class="module-card" id="module-accessibility">
+      <div class="module-top">
+        <span class="module-name">Accessibility</span>
+        <span class="badge completed">Completed</span>
+      </div>
+      <div class="module-score-row"><span class="module-score">73</span><span class="module-score-unit">/ 100 · weighted</span></div>
+      <div class="coverage" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Checks executed: 100%"><span style="width:100%"></span></div>
+      <p class="module-summary">Completed (7/7 checks): 3 medium.</p>
+      <div class="module-meta">
+        <span class="meta-pill">7/7 checks</span>
+        <span class="meta-pill">100% coverage</span>
+        <span class="meta-pill">9 affected</span>
+      </div>
+      <div class="module-meta"><span class="badge sev-medium">medium 3</span></div>
+      <details class="notes"><summary>Coverage notes (1)</summary><ul><li>axe-core scan covers the main page in a desktop viewport only.</li></ul></details>
+    </article>
+    <article class="module-card" id="module-performance">
+      <div class="module-top">
+        <span class="module-name">Performance</span>
+        <span class="badge completed">Completed</span>
+      </div>
+      <div class="module-score-row"><span class="module-score">100</span><span class="module-score-unit">/ 100 · weighted</span></div>
+      <div class="coverage" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Checks executed: 100%"><span style="width:100%"></span></div>
+      <p class="module-summary">Completed (1/1 checks): Lighthouse mobile performance score 100/100, 0 findings.</p>
+      <div class="module-meta">
+        <span class="meta-pill">1/1 checks</span>
+        <span class="meta-pill">100% coverage</span>
+        <span class="meta-pill">No findings</span>
+      </div>
+      
+      <details class="notes"><summary>Coverage notes (2)</summary><ul><li>Lighthouse mobile audit on the main page only; lab data, not real-user field data.</li><li>Single Lighthouse run: lab scores can vary between runs due to network and host load. Use --lighthouse-runs 3 (or 5) for a median, or disable performance and track field data separately.</li></ul></details>
+    </article>
+    <article class="module-card" id="module-security">
+      <div class="module-top">
+        <span class="module-name">Basic Security</span>
+        <span class="badge completed">Completed</span>
+      </div>
+      <div class="module-score-row"><span class="module-score">70</span><span class="module-score-unit">/ 100 · weighted</span></div>
+      <div class="coverage" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Checks executed: 100%"><span style="width:100%"></span></div>
+      <p class="module-summary">Completed (9/9 checks): 2 medium, 3 low, 1 info.</p>
+      <div class="module-meta">
+        <span class="meta-pill">9/9 checks</span>
+        <span class="meta-pill">100% coverage</span>
+        <span class="meta-pill">6 affected</span>
+      </div>
+      <div class="module-meta"><span class="badge sev-medium">medium 2</span><span class="badge sev-low">low 3</span><span class="badge sev-info">info 1</span></div>
+      <details class="notes"><summary>Coverage notes (1)</summary><ul><li>Scope: basic configuration review of the main page only. This is not a vulnerability scan or penetration test.</li></ul></details>
+    </article></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Findings</h2>
+        <p>Each finding includes evidence and a concrete fix. Critical and high findings are expanded by default.</p>
+      </div>
+      <div class="finding-group"><h3>Technical SEO · 5 rule(s)</h3>
+    <details class="finding sev-high" open>
+      <summary>
+        <span class="badge sev-high">high</span>
+        <span class="finding-title">High: Missing H1 heading</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>A clear H1 gives users and crawlers the main topic of the page.</p>
+        <div class="fix"><strong>How to fix</strong><p>Add one visible, descriptive H1 that matches search intent.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">seo_h1_missing</span></p>
+      </div>
+    </details>
+    <details class="finding sev-medium">
+      <summary>
+        <span class="badge sev-medium">medium</span>
+        <span class="finding-title">Medium: Missing canonical URL</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>A canonical URL tells search engines which URL should be indexed.</p>
+        <div class="fix"><strong>How to fix</strong><p>Add &lt;link rel=&quot;canonical&quot; href=&quot;https://...&quot;&gt; with an absolute URL.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">seo_canonical_missing</span></p>
+      </div>
+    </details>
+    <details class="finding sev-medium">
+      <summary>
+        <span class="badge sev-medium">medium</span>
+        <span class="finding-title">Medium: Missing meta description</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>A meta description helps search and answer engines summarize the page.</p>
+        <div class="fix"><strong>How to fix</strong><p>Add a unique meta description that explains the offer and the audience.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">seo_meta_description_missing</span></p>
+      </div>
+    </details>
+    <details class="finding sev-medium">
+      <summary>
+        <span class="badge sev-medium">medium</span>
+        <span class="finding-title">Medium: robots.txt is missing or unavailable</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>robots.txt communicates crawl rules and sitemap location to crawlers.</p>
+        <div class="fix"><strong>How to fix</strong><p>Serve a valid /robots.txt with HTTP 200 and declare your sitemap.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/robots.txt</span><pre>{
+  &quot;status_code&quot;: 404
+}</pre></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">seo_robots_unavailable</span></p>
+      </div>
+    </details>
+    <details class="finding sev-low">
+      <summary>
+        <span class="badge sev-low">low</span>
+        <span class="finding-title">Low: No XML sitemap found</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>A sitemap helps crawlers discover important pages.</p>
+        <div class="fix"><strong>How to fix</strong><p>Generate /sitemap.xml with canonical URLs and list it in robots.txt.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/sitemap.xml</span><pre>{
+  &quot;status_code&quot;: 404
+}</pre></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">seo_sitemap_missing</span></p>
+      </div>
+    </details></div><div class="finding-group"><h3>AI Search Readiness · 3 rule(s)</h3>
+    <details class="finding sev-high" open>
+      <summary>
+        <span class="badge sev-high">high</span>
+        <span class="finding-title">High: Main content requires JavaScript</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>Most AI crawlers do not execute JavaScript. Content that appears only after rendering may be invisible to them.</p>
+        <div class="fix"><strong>How to fix</strong><p>Server-render the main copy and key headings in the initial HTML response.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span><pre>{
+  &quot;served_text_chars&quot;: 171,
+  &quot;rendered_text_chars&quot;: 911,
+  &quot;rendered_final_url&quot;: &quot;https://example.com/&quot;
+}</pre></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">ai_content_requires_javascript</span></p>
+      </div>
+    </details>
+    <details class="finding sev-medium">
+      <summary>
+        <span class="badge sev-medium">medium</span>
+        <span class="finding-title">Medium: Thin server-rendered text content</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>The served HTML contains very little visible text for crawlers and answer engines to quote.</p>
+        <div class="fix"><strong>How to fix</strong><p>Add substantive, well-structured copy with clear headings and direct answers on the page.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span><pre>{
+  &quot;served_text_chars&quot;: 171
+}</pre></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">ai_thin_content</span></p>
+      </div>
+    </details>
+    <details class="finding sev-info">
+      <summary>
+        <span class="badge sev-info">info</span>
+        <span class="finding-title">Info: No llms.txt file found (optional)</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>llms.txt is an emerging, optional convention for guiding AI systems to key content. It is not required and is not an official ranking factor.</p>
+        <div class="fix"><strong>How to fix</strong><p>Optionally publish /llms.txt (Markdown) with concise links to your most useful pages.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/llms.txt</span><pre>{
+  &quot;status_code&quot;: 404,
+  &quot;soft_404&quot;: false
+}</pre></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">ai_llms_txt_missing</span></p>
+      </div>
+    </details></div><div class="finding-group"><h3>Structured Data · 1 rule(s)</h3>
+    <details class="finding sev-medium">
+      <summary>
+        <span class="badge sev-medium">medium</span>
+        <span class="finding-title">Medium: No JSON-LD structured data</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>Structured data helps search engines and AI systems understand the business, page and offers.</p>
+        <div class="fix"><strong>How to fix</strong><p>Add valid JSON-LD for WebSite, Organization and the most specific business type (for example ProfessionalService or LocalBusiness).</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span></div></div>
+        
+        <p class="refs">Reference: <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" rel="noopener noreferrer">https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data</a></p>
+        <p class="refs">Rule: <span class="mono">sd_jsonld_missing</span></p>
+      </div>
+    </details></div><div class="finding-group"><h3>Accessibility · 3 rule(s)</h3>
+    <details class="finding sev-medium">
+      <summary>
+        <span class="badge sev-medium">medium</span>
+        <span class="finding-title">Medium: axe-core: Document should have one main landmark</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>Ensure the document has a main landmark</p>
+        <div class="fix"><strong>How to fix</strong><p>Review the affected elements and apply the guidance from the Deque axe rule.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span><pre>{
+  &quot;target&quot;: [
+    &quot;html&quot;
+  ],
+  &quot;html&quot;: &quot;&lt;html lang=\&quot;en\&quot;&gt;&quot;,
+  &quot;failure&quot;: &quot;Fix all of the following:\n  Document does not have a main landmark&quot;
+}</pre></div></div>
+        
+        <p class="refs">Reference: <a href="https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI" rel="noopener noreferrer">https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI</a></p>
+        <p class="refs">Rule: <span class="mono">a11y_axe_landmark-one-main</span></p>
+      </div>
+    </details>
+    <details class="finding sev-medium">
+      <summary>
+        <span class="badge sev-medium">medium</span>
+        <span class="finding-title">Medium: axe-core: Page should contain a level-one heading</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>Ensure that the page, or at least one of its frames contains a level-one heading</p>
+        <div class="fix"><strong>How to fix</strong><p>Review the affected elements and apply the guidance from the Deque axe rule.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span><pre>{
+  &quot;target&quot;: [
+    &quot;html&quot;
+  ],
+  &quot;html&quot;: &quot;&lt;html lang=\&quot;en\&quot;&gt;&quot;,
+  &quot;failure&quot;: &quot;Fix all of the following:\n  Page must have a level-one heading&quot;
+}</pre></div></div>
+        
+        <p class="refs">Reference: <a href="https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI" rel="noopener noreferrer">https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI</a></p>
+        <p class="refs">Rule: <span class="mono">a11y_axe_page-has-heading-one</span></p>
+      </div>
+    </details>
+    <details class="finding sev-medium">
+      <summary>
+        <span class="badge sev-medium">medium</span>
+        <span class="finding-title">Medium: axe-core: All page content should be contained by landmarks</span>
+        <span class="affected">7 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>Ensure all page content is contained by landmarks</p>
+        <div class="fix"><strong>How to fix</strong><p>Review the affected elements and apply the guidance from the Deque axe rule.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span><pre>{
+  &quot;target&quot;: [
+    &quot;p[lang=\&quot;en\&quot;]&quot;
+  ],
+  &quot;html&quot;: &quot;&lt;p lang=\&quot;en\&quot;&gt;This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.&lt;/p&gt;&quot;,
+  &quot;failure&quot;: &quot;Fix any of the following:\n  Some page content is not contained by landmarks&quot;
+}</pre></div><div class="instance"><span class="inst-url">https://example.com/</span><pre>{
+  &quot;target&quot;: [
+    &quot;p[lang=\&quot;ar\&quot;]&quot;
+  ],
+  &quot;html&quot;: &quot;&lt;p lang=\&quot;ar\&quot; dir=\&quot;rtl\&quot;&gt;هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة.&lt;/p&gt;&quot;,
+  &quot;failure&quot;: &quot;Fix any of the following:\n  Some page content is not contained by landmarks&quot;
+}</pre></div><div class="instance"><span class="inst-url">https://example.com/</span><pre>{
+  &quot;target&quot;: [
+    &quot;p[lang=\&quot;zh\&quot;]&quot;
+  ],
+  &quot;html&quot;: &quot;&lt;p lang=\&quot;zh\&quot;&gt;该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。&lt;/p&gt;&quot;,
+  &quot;failure&quot;: &quot;Fix any of the following:\n  Some page content is not contained by landmarks&quot;
+}</pre></div><div class="instance"><span class="inst-url">https://example.com/</span><pre>{
+  &quot;target&quot;: [
+    &quot;p[lang=\&quot;fr\&quot;]&quot;
+  ],
+  &quot;html&quot;: &quot;&lt;p lang=\&quot;fr\&quot;&gt;L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable.  Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter.&lt;/p&gt;&quot;,
+  &quot;failure&quot;: &quot;Fix any of the following:\n  Some page content is not contained by landmarks&quot;
+}</pre></div><div class="instance"><span class="inst-url">https://example.com/</span><pre>{
+  &quot;target&quot;: [
+    &quot;p[lang=\&quot;ru\&quot;]&quot;
+  ],
+  &quot;html&quot;: &quot;&lt;p lang=\&quot;ru\&quot;&gt;Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга.&lt;/p&gt;&quot;,
+  &quot;failure&quot;: &quot;Fix any of the following:\n  Some page content is not contained by landmarks&quot;
+}</pre></div></div>
+        <p class="more-instances">+ 2 more affected item(s) not shown in this excerpt.</p>
+        <p class="refs">Reference: <a href="https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI" rel="noopener noreferrer">https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI</a></p>
+        <p class="refs">Rule: <span class="mono">a11y_axe_region</span></p>
+      </div>
+    </details></div><div class="finding-group"><h3>Basic Security · 6 rule(s)</h3>
+    <details class="finding sev-medium">
+      <summary>
+        <span class="badge sev-medium">medium</span>
+        <span class="finding-title">Medium: Missing Content-Security-Policy</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>CSP reduces the impact of script injection and unwanted third-party resources.</p>
+        <div class="fix"><strong>How to fix</strong><p>Define a Content-Security-Policy that allows only the sources you need.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">sec_csp_missing</span></p>
+      </div>
+    </details>
+    <details class="finding sev-medium">
+      <summary>
+        <span class="badge sev-medium">medium</span>
+        <span class="finding-title">Medium: Missing HSTS header</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>Strict-Transport-Security tells browsers to always use HTTPS for this host.</p>
+        <div class="fix"><strong>How to fix</strong><p>Add Strict-Transport-Security with a long max-age once HTTPS is stable on all subdomains.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">sec_hsts_missing</span></p>
+      </div>
+    </details>
+    <details class="finding sev-low">
+      <summary>
+        <span class="badge sev-low">low</span>
+        <span class="finding-title">Low: No clickjacking protection</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>The page can be framed by other sites, which enables clickjacking.</p>
+        <div class="fix"><strong>How to fix</strong><p>Add CSP frame-ancestors &#x27;none&#x27; (preferred) or X-Frame-Options: DENY.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">sec_frame_protection_missing</span></p>
+      </div>
+    </details>
+    <details class="finding sev-low">
+      <summary>
+        <span class="badge sev-low">low</span>
+        <span class="finding-title">Low: Missing Referrer-Policy header</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>A referrer policy limits how much URL data is sent to other sites.</p>
+        <div class="fix"><strong>How to fix</strong><p>Add Referrer-Policy: strict-origin-when-cross-origin or a stricter policy.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">sec_referrer_policy_missing</span></p>
+      </div>
+    </details>
+    <details class="finding sev-low">
+      <summary>
+        <span class="badge sev-low">low</span>
+        <span class="finding-title">Low: Missing X-Content-Type-Options: nosniff</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>Without nosniff, browsers may guess content types and run files unexpectedly.</p>
+        <div class="fix"><strong>How to fix</strong><p>Add the header X-Content-Type-Options: nosniff to all responses.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span><pre>{
+  &quot;value&quot;: null
+}</pre></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">sec_x_content_type_options_missing</span></p>
+      </div>
+    </details>
+    <details class="finding sev-info">
+      <summary>
+        <span class="badge sev-info">info</span>
+        <span class="finding-title">Info: Missing Permissions-Policy header (recommended)</span>
+        <span class="affected">1 affected</span>
+      </summary>
+      <div class="finding-body">
+        <p>Permissions-Policy restricts access to browser features such as camera, microphone and geolocation.</p>
+        <div class="fix"><strong>How to fix</strong><p>Add a Permissions-Policy that disables features the site does not use.</p></div>
+        <div class="evidence-list"><div class="instance"><span class="inst-url">https://example.com/</span></div></div>
+        
+        
+        <p class="refs">Rule: <span class="mono">sec_permissions_policy_missing</span></p>
+      </div>
+    </details></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Pages audited</h2>
+        <p>Read-only responses captured during this run.</p>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>URL</th><th>Status</th><th>Content-Type</th><th>Bytes</th><th>ms</th><th>Error</th></tr></thead><tbody><tr><td class="mono">https://example.com/</td><td class="status-200">200</td><td class="mono">text/html; charset=utf-8</td><td>577</td><td>328</td><td class="mono">—</td></tr></tbody></table></div>
+    </section>
+
+    <section class="method">
+      <h2>Method, coverage and limits</h2>
+      <ul>
+        <li>Target: <code>https://example.com/</code> · Max pages: <code>1</code> ·
+            Delay between requests: <code>0.5s</code> · Renderer: <code>auto</code> ·
+            Lighthouse: <code>auto</code></li>
+        <li>Read-only GET requests only. Every URL and redirect hop is validated with SSRF protection; private,
+            loopback and link-local targets are blocked unless explicitly allowed for local tests.</li>
+        <li>Scores are deterministic: 100 minus a fixed penalty per unique failing rule. Partial and not-run modules
+            never add points and are excluded from the overall score.</li>
+        <li>Performance uses a local Lighthouse mobile audit on the main page (lab data, not field data).
+            Accessibility uses static checks on all crawled pages plus axe-core on the main page in a desktop viewport.</li>
+        <li>Basic Security is a configuration review of the main page (HTTPS, headers, mixed content, cookie flags).
+            It is not a vulnerability scan or penetration test.</li>
+      </ul>
+      <h2 style="margin-top:18px;font-size:15px">Coverage notes</h2>
+      <ul><li><strong>AI Search Readiness:</strong> Scope: AI search READINESS only (access, parsing and quotable content). This does not measure citations, rankings or visibility in AI answers. Live bot probes retry once after transient 429/502/503/504 responses.</li><li><strong>Structured Data:</strong> No JSON-LD blocks were found; schema type and field checks had nothing to validate.</li><li><strong>Accessibility:</strong> axe-core scan covers the main page in a desktop viewport only.</li><li><strong>Performance:</strong> Lighthouse mobile audit on the main page only; lab data, not real-user field data. Single Lighthouse run: lab scores can vary between runs due to network and host load. Use --lighthouse-runs 3 (or 5) for a median, or disable performance and track field data separately.</li><li><strong>Basic Security:</strong> Scope: basic configuration review of the main page only. This is not a vulnerability scan or penetration test.</li></ul>
+    </section>
+    </main>
+
+    <footer>
+      <span><strong>OpenWebQuality</strong> 0.1.0 · MIT License · Generated locally</span>
+      <span>No data leaves your machine. Report schema v1.0.</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 One command checks six dimensions, records evidence for every finding, and fails the build when quality drops.
 
-> **Status:** `v0.1.0` (December 2026). Public repository: [konnectb/openwebquality](https://github.com/konnectb/openwebquality). Release [`v0.1.0`](https://github.com/konnectb/openwebquality/releases/tag/v0.1.0) is available on GitHub. Local lint, 77 tests, Node syntax checks and package build pass. CI passed on the release commit; see the Actions tab and [HANDOFF.md](HANDOFF.md).
+> **Status:** `v0.1.0` (December 2026) public beta. Public repository: [konnectb/openwebquality](https://github.com/konnectb/openwebquality). Documentation site and live demo: [konnectb.github.io/openwebquality](https://konnectb.github.io/openwebquality/). Release [`v0.1.0`](https://github.com/konnectb/openwebquality/releases/tag/v0.1.0) is available on GitHub. Local lint, 77 tests, Node syntax checks and package build pass. CI passed on the release commit; see the Actions tab and [HANDOFF.md](HANDOFF.md).
 
 ## Why OpenWebQuality
 
@@ -23,32 +23,49 @@ OpenWebQuality measures **readiness**: whether AI crawlers can fetch, parse and 
 
 ## Quick start
 
-Requirements: Python 3.12+ and (optionally) Node.js 20+ for browser checks.
+Requirements: Python 3.12+. Node.js 20+ is optional for browser-based checks (Playwright render, axe-core and Lighthouse).
+
+### Option A — Release wheel (fast static audit)
+
+Install the published wheel in a virtual environment. No clone and no Node.js are required.
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
-pip install -e ".[dev]"
+pip install "https://github.com/konnectb/openwebquality/releases/download/v0.1.0/openwebquality-0.1.0-py3-none-any.whl"
 openwebquality audit https://example.com --output reports
 ```
 
-Full coverage (AI rendered comparison, axe-core, Lighthouse):
+With the wheel alone, static checks run. The optional Node helpers live in the repository checkout, so rendering, axe-core and Lighthouse report `NOT_RUN`, their modules report `PARTIAL` or `NOT_RUN`, and they are excluded from the overall score. Use Option B for full coverage.
+
+### Option B — Clone from source (full coverage)
 
 ```bash
+git clone https://github.com/konnectb/openwebquality.git
+cd openwebquality
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -e ".[dev]"
 npm install
 npx playwright install chromium
-openwebquality audit https://example.com --max-pages 1 --delay 0.5 --output reports
+openwebquality audit https://example.com --max-pages 1 --delay 0.5 \
+  --lighthouse-runs 3 --format html,json,md,sarif --output reports
 ```
+
+`pip install -e ".[dev]"` installs the test tools; use `pip install -e .` for the CLI without dev dependencies. The editable install keeps the Node helper scripts resolvable from the checkout. For a non-editable install, point `OPENWEBQUALITY_HOME` to the checkout path and `OPENWEBQUALITY_NODE_MODULES` to its `node_modules` directory if needed.
 
 Without Node.js, static checks still run. Rendering, axe-core and Lighthouse report `NOT_RUN`, their modules report `PARTIAL` or `NOT_RUN`, and they are excluded from the overall score.
 
-Run the tests:
+Run the tests from the cloned checkout:
 
 ```bash
 pytest -q
 ruff check src tests
 ```
+
+A real audit is published as HTML, JSON, Markdown and SARIF: [example.com demo report](https://konnectb.github.io/openwebquality/demo/report.html). See [docs/beta.md](docs/beta.md) for beta testing steps and [Troubleshooting](#troubleshooting).
 
 ## CLI reference
 
@@ -121,6 +138,8 @@ The complete rule catalog is in [docs/rules.md](docs/rules.md). Scoring and cove
 
 ## Reports
 
+Example output: [live demo report for example.com](https://konnectb.github.io/openwebquality/demo/report.html) (with [JSON](https://konnectb.github.io/openwebquality/demo/report.json), [Markdown](https://konnectb.github.io/openwebquality/demo/report.md) and [SARIF](https://konnectb.github.io/openwebquality/demo/report.sarif)).
+
 Each run writes `report.html`, `report.json` and `report.md`. Add `sarif` to `--format` (for example `--format html,json,md,sarif`) to also write `report.sarif`, a SARIF 2.1.0 file for developer tools. The HTML report is a single self-contained file with embedded CSS, no JavaScript and all untrusted evidence escaped. JSON uses `schema_version` `1.0` for automation and baseline comparison.
 
 SARIF levels: `critical` and `high` map to `error`, `medium` maps to `warning`, and `low` and `info` map to `note`. The original severity stays in result properties. Result locations point to the audited URLs, not to source files in a repository.
@@ -135,6 +154,18 @@ The `--compare baseline.json` option adds new findings, resolved findings, worse
 - Browser helpers use a route guard that blocks non-http(s) and obvious private hosts unless `--allow-private` is set for local fixtures.
 - The audit bot identifies itself with an honest user agent. Only audit sites you own or are authorized to test.
 - No secrets are required or stored.
+
+## Beta and feedback
+
+`v0.1.0` is an early public beta. Test it on a site you own or are authorized to audit, then open a [beta feedback issue](https://github.com/konnectb/openwebquality/issues/new?template=beta_feedback.yml) or a [bug report](https://github.com/konnectb/openwebquality/issues/new?template=bug_report.yml). Never include secrets, private customer data or personal paths. See [docs/beta.md](docs/beta.md) for simple steps, privacy rules, known limits and what to test. Security issues must follow [SECURITY.md](SECURITY.md), not a public issue.
+
+## Troubleshooting
+
+- **`openwebquality` is not recognized:** activate the virtual environment first (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS/Linux) or run `python -m openwebquality --version`.
+- **Performance or Accessibility are `PARTIAL`/`NOT_RUN`:** the optional Node tools are missing or the browser is not installed. Use Option B and run `npm install` and `npx playwright install chromium`. The report lists the exact reason for each skipped check.
+- **Lighthouse scores vary:** it uses lab data. Keep `--lighthouse-runs 3` (or up to 5); medians reduce variance but do not remove it.
+- **Windows shell quoting:** use PowerShell or Git Bash quoting, or wrap the URL in double quotes.
+- **Need test tooling:** install with `pip install -e ".[dev]"`, then run `pytest -q` and `ruff check src tests`.
 
 ## Development
 

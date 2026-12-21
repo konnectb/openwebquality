@@ -1,1 +1,11 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Documentation and live demo
+    url: https://konnectb.github.io/openwebquality/
+    about: Install guide, real demo report, rules and scoring documentation.
+  - name: Beta program guide
+    url: https://github.com/konnectb/openwebquality/blob/main/docs/beta.md
+    about: How to test OpenWebQuality 0.1.0 and share structured feedback.
+  - name: Security vulnerability
+    url: https://github.com/konnectb/openwebquality/security/advisories/new
+    about: Report vulnerabilities privately. Do not open a public issue.

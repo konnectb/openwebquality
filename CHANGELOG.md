@@ -2,6 +2,19 @@
 
 All notable changes to OpenWebQuality are documented here. Format follows Keep a Changelog and Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+
+- GitHub Pages documentation site (`site/`) with product overview, six audit dimensions, real example.com demo report, installation guide, docs, contribution and MIT license sections; deployed by `.github/workflows/pages.yml`.
+- Beta program guide (`docs/beta.md`) and structured beta feedback issue form.
+- README quick start with release-wheel and source-install options, optional Node tool notes, troubleshooting and links to the live site and demo.
+
+### Documentation
+
+- Issue chooser links to the documentation site, beta guide and private vulnerability reporting.
+- HANDOFF updated with the public documentation site and beta program.
+
 ## [0.1.0] — 2026-12-21
 
 ### Added

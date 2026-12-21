@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenWebQuality — evidence-backed web quality &amp; AI-search readiness audits</title>
+  <meta name="description" content="OpenWebQuality is an open-source CLI and GitHub Action that audits six dimensions of web quality and AI-search readiness, with evidence for every finding. MIT licensed, local-first, no paid APIs.">
+  <meta name="author" content="Konnect Business LLC">
+  <meta name="theme-color" content="#060e1a">
+  <link rel="canonical" href="https://konnectb.github.io/openwebquality/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenWebQuality">
+  <meta property="og:title" content="OpenWebQuality — web quality &amp; AI-search readiness, with evidence">
+  <meta property="og:description" content="One read-only audit across six dimensions. Honest coverage, concrete fixes, HTML/JSON/Markdown/SARIF, CLI and GitHub Action. MIT licensed.">
+  <meta property="og:url" content="https://konnectb.github.io/openwebquality/">
+  <meta property="og:image" content="https://konnectb.github.io/openwebquality/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OpenWebQuality",
+    "softwareVersion": "0.1.0",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/konnectb/openwebquality",
+    "url": "https://konnectb.github.io/openwebquality/",
+    "description": "Reproducible, evidence-backed web quality and AI-search readiness audits with HTML, JSON, Markdown and SARIF reports.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M8.5 11.2l1.8 1.8 3.1-3.6"/></svg>
+        </span>
+        <span class="brand-text">OpenWebQuality<span class="brand-tag">v0.1.0</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#dimensions">Dimensions</a>
+        <a href="#demo">Demo</a>
+        <a href="#install">Install</a>
+        <a href="#docs">Docs</a>
+        <a href="#contribute">Contribute</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/konnectb/openwebquality">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/konnectb/openwebquality/releases/tag/v0.1.0">Download v0.1.0</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <span class="orb orb-c"></span>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Open source · MIT · Local-first</p>
+          <h1 id="hero-title">Web quality and <span class="grad-text">AI-search readiness</span>, with evidence for every finding.</h1>
+          <p class="lead">One read-only command and a GitHub Action that audit six dimensions, report honest coverage, and turn every issue into a verifiable fix.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="demo/report.html">
+              Open live demo report
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#install">Install in minutes</a>
+          </div>
+          <ul class="trust-row" aria-label="Key facts">
+            <li>Python 3.12+</li>
+            <li>No accounts</li>
+            <li>No paid APIs</li>
+            <li>No LLM calls</li>
+          </ul>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="terminal-title">openwebquality — read-only audit</span>
+              <span class="status-chip">exit 0</span>
+            </div>
+            <div class="terminal-body">
+              <code class="cmd"><span class="prompt" aria-hidden="true">$</span> openwebquality audit https://example.com <span class="cmd-flag">--format html,json,md,sarif</span></code>
+              <div class="result-panel">
+                <div class="score-ring score-ring-sm" style="--value:75" role="img" aria-label="Overall score 75 out of 100, grade C">
+                  <div class="score-inner"><span class="score-value">75</span><span class="score-max">out of 100</span></div>
+                </div>
+                <div class="result-copy">
+                  <span class="grade-pill">Grade C</span>
+                  <strong>6 of 6 modules completed</strong>
+                  <span class="result-meta">Coverage 100% · 18 rules found</span>
+                  <div class="severity-chips" aria-label="Findings by severity">
+                    <span class="sev sev-high">2 high</span><span class="sev sev-medium">10 medium</span><span class="sev sev-low">4 low</span><span class="sev sev-info">2 info</span>
+                  </div>
+                </div>
+              </div>
+              <ul class="mini-modules" aria-label="Module scores from the example.com demo">
+                <li><span class="mod-name">Technical SEO</span><span class="mini-bar"><span style="width:51%"></span></span><b>51</b></li>
+                <li><span class="mod-name">AI Search Readiness</span><span class="mini-bar"><span style="width:73%"></span></span><b>73</b></li>
+                <li><span class="mod-name">Structured Data</span><span class="mini-bar"><span style="width:91%"></span></span><b>91</b></li>
+                <li><span class="mod-name">Accessibility</span><span class="mini-bar"><span style="width:73%"></span></span><b>73</b></li>
+                <li><span class="mod-name">Performance</span><span class="mini-bar"><span style="width:100%"></span></span><b>100</b></li>
+                <li><span class="mod-name">Basic Security</span><span class="mini-bar"><span style="width:70%"></span></span><b>70</b></li>
+              </ul>
+              <div class="terminal-foot"><span>HTML · JSON · Markdown · SARIF 2.1.0</span><span>schema 1.0</span></div>
+            </div>
+          </div>
+          <figcaption class="visual-caption">Real audit of <a href="https://example.com" rel="noopener noreferrer">example.com</a> generated on 2026-12-21 with OpenWebQuality 0.1.0. <a href="demo/report.html">Open the full report</a>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="metrics-band" aria-label="Project facts">
+      <div class="container metrics-grid">
+        <div class="metric"><strong>6</strong><span>audit dimensions</span></div>
+        <div class="metric"><strong>4</strong><span>report formats</span></div>
+        <div class="metric"><strong>77</strong><span>offline tests</span></div>
+        <div class="metric"><strong>0</strong><span>paid APIs or accounts</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Evidence, not a black box</p>
+          <h2 id="why-title">Built to be trusted, audited and automated.</h2>
+          <p class="section-lead">OpenWebQuality composes established open source tools and keeps every result explainable. You can see what ran, what did not, and why each finding matters.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5l2.2 2.2L15 9"/><path d="M12 3 4.5 6v5.2c0 4.4 3 8.1 7.5 9.8 4.5-1.7 7.5-5.4 7.5-9.8V6L12 3Z"/></svg></span>
+            <h3>Evidence for every finding</h3>
+            <p>Each rule includes a stable ID, affected URL, observed HTTP or HTML evidence, severity and a concrete fix. No unexplained scores.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h7"/><circle cx="17.5" cy="16.5" r="3"/><path d="m20 19 2 2"/></svg></span>
+            <h3>Honest coverage</h3>
+            <p>Modules report <code>COMPLETED</code>, <code>PARTIAL</code> or <code>NOT_RUN</code>. Partial or skipped modules never add points and are excluded from the overall score.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6"/><path d="m16 6 5 6-5 6"/><path d="m13.5 4-3 16"/></svg></span>
+            <h3>Ready for developers</h3>
+            <p>Compare against a baseline, fail CI on regressions, export SARIF 2.1.0, and run the composite GitHub Action with Node tools if you need them.</p>
+          </article>
+        </div>
+        <div class="callout reveal" role="note">
+          <span class="callout-dot" aria-hidden="true"></span>
+          <p><strong>AI Search Readiness is not AI visibility.</strong> The tool checks whether AI crawlers can fetch, parse and quote your content. It does not measure citations, rankings or mentions in AI answers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="dimensions" aria-labelledby="dimensions-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Six dimensions · one report</p>
+          <h2 id="dimensions-title">A complete picture of your site's quality.</h2>
+          <p class="section-lead">Weights are fixed and documented. Only fully completed modules count toward the overall score.</p>
+        </div>
+        <div class="dimension-grid">
+          <article class="dimension-card reveal">
+            <div class="dimension-top">
+              <span class="dim-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M8.5 8.5h5"/><path d="M8.5 11.5h3.5"/><path d="M8.5 14.5h2"/></svg></span>
+              <span class="weight-pill">22% weight</span>
+            </div>
+            <h3>Technical SEO</h3>
+            <p>Title, meta description, H1, canonical, hreflang, noindex, robots.txt, sitemap and broken internal links.</p>
+            <div class="tag-row"><span>HTTP</span><span>Served HTML</span></div>
+          </article>
+          <article class="dimension-card reveal">
+            <div class="dimension-top">
+              <span class="dim-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><circle cx="12" cy="12" r="4"/><path d="m15.5 8.5 2-2"/><path d="m6.5 17.5 2-2"/></svg></span>
+              <span class="weight-pill">20% weight</span>
+            </div>
+            <h3>AI Search Readiness</h3>
+            <p>Robots rules per AI bot, live read-only probes, served vs rendered content, quotable structure and optional <code>llms.txt</code>.</p>
+            <div class="tag-row"><span>HTTP</span><span>Playwright</span></div>
+          </article>
+          <article class="dimension-card reveal">
+            <div class="dimension-top">
+              <span class="dim-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v3a3 3 0 0 1 0 6v3a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2h-2"/><path d="M10 9h4"/><path d="M10 15h4"/></svg></span>
+              <span class="weight-pill">12% weight</span>
+            </div>
+            <h3>Structured Data</h3>
+            <p>JSON-LD presence, syntax, WebSite / Organization / business types, required fields and URL consistency.</p>
+            <div class="tag-row"><span>Served HTML</span><span>JSON-LD</span></div>
+          </article>
+          <article class="dimension-card reveal">
+            <div class="dimension-top">
+              <span class="dim-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/><path d="M5 11h14"/><path d="M8 14h8"/></svg></span>
+              <span class="weight-pill">16% weight</span>
+            </div>
+            <h3>Accessibility</h3>
+            <p>Language, image alt, form labels, heading order, link names, iframe titles and axe-core rules.</p>
+            <div class="tag-row"><span>Served HTML</span><span>axe-core</span></div>
+          </article>
+          <article class="dimension-card reveal">
+            <div class="dimension-top">
+              <span class="dim-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-5"/><path d="M12 18h.01"/><path d="M4 14h2"/><path d="M18 14h2"/></svg></span>
+              <span class="weight-pill">18% weight</span>
+            </div>
+            <h3>Performance</h3>
+            <p>Lighthouse mobile score, LCP, CLS, TBT and page weight, with optional median of 1–5 sequential runs.</p>
+            <div class="tag-row"><span>Lighthouse</span><span>Lab data</span></div>
+          </article>
+          <article class="dimension-card reveal">
+            <div class="dimension-top">
+              <span class="dim-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.4 3 8.1 7.5 9.8 4.5-1.7 7.5-5.4 7.5-9.8V6L12 3Z"/><path d="M9.5 12l1.8 1.8 3.4-3.8"/></svg></span>
+              <span class="weight-pill">12% weight</span>
+            </div>
+            <h3>Basic Security</h3>
+            <p>HTTPS, HSTS, CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame protection, mixed content and cookie flags.</p>
+            <div class="tag-row"><span>Headers</span><span>HTML</span></div>
+          </article>
+        </div>
+        <p class="section-footnote reveal">Basic Security is a configuration review, not a vulnerability scan or penetration test. Lighthouse and axe-core run on the main page only.</p>
+      </div>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Live demo · real output</p>
+          <h2 id="demo-title">Inspect the report before you install.</h2>
+          <p class="section-lead">This is a real, unedited read-only audit of example.com generated with OpenWebQuality 0.1.0. Open the HTML report, or download the machine-readable output.</p>
+        </div>
+        <div class="demo-grid">
+          <div class="demo-copy reveal">
+            <div class="demo-badge-row">
+              <span class="pill pill-green">Coverage 100%</span>
+              <span class="pill">6/6 modules</span>
+              <span class="pill">Generated 2026-12-21</span>
+            </div>
+            <h3>Report preview — example.com</h3>
+            <p>Score <strong>75/100 (Grade C)</strong> across all six completed modules. The audit found 18 rules: 2 high, 10 medium, 4 low and 2 info. Every finding shows its evidence and suggested fix.</p>
+            <div class="module-summary">
+              <div class="module-row"><span>Technical SEO</span><span class="mini-bar"><span style="width:51%"></span></span><b>51</b></div>
+              <div class="module-row"><span>AI Search Readiness</span><span class="mini-bar"><span style="width:73%"></span></span><b>73</b></div>
+              <div class="module-row"><span>Structured Data</span><span class="mini-bar"><span style="width:91%"></span></span><b>91</b></div>
+              <div class="module-row"><span>Accessibility</span><span class="mini-bar"><span style="width:73%"></span></span><b>73</b></div>
+              <div class="module-row"><span>Performance</span><span class="mini-bar"><span style="width:100%"></span></span><b>100</b></div>
+              <div class="module-row"><span>Basic Security</span><span class="mini-bar"><span style="width:70%"></span></span><b>70</b></div>
+            </div>
+            <div class="demo-links">
+              <a class="btn btn-primary" href="demo/report.html">Open HTML report</a>
+              <a class="btn btn-ghost" href="demo/report.json">JSON</a>
+              <a class="btn btn-ghost" href="demo/report.md">Markdown</a>
+              <a class="btn btn-ghost" href="demo/report.sarif">SARIF 2.1.0</a>
+            </div>
+            <p class="demo-note">example.com is a public placeholder page; results reflect that page only. Reports are self-contained HTML with no JavaScript and escaped evidence.</p>
+          </div>
+          <div class="demo-preview reveal" aria-hidden="true">
+            <div class="preview-chrome">
+              <span class="term-dots"><i></i><i></i><i></i></span>
+              <span class="preview-url">report.html · OpenWebQuality</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-top">
+                <span class="brand-mark small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M8.5 11.2l1.8 1.8 3.1-3.6"/></svg></span>
+                <span class="preview-name">OpenWebQuality</span>
+                <span class="preview-ver">v0.1.0</span>
+              </div>
+              <p class="preview-eyebrow">Web quality &amp; AI search readiness report</p>
+              <p class="preview-title">example.com</p>
+              <div class="preview-chips"><span class="pill pill-green">6 of 6 modules scored</span><span class="pill">Coverage 100%</span></div>
+              <div class="preview-score-row">
+                <div class="score-ring score-ring-sm" style="--value:75"><div class="score-inner"><span class="score-value">75</span><span class="score-max">out of 100</span></div></div>
+                <div class="preview-finding">
+                  <span class="preview-grade">Grade C</span>
+                  <p>Score based on all 6 completed modules.</p>
+                  <div class="severity-chips"><span class="sev sev-high">2 high</span><span class="sev sev-medium">10 medium</span><span class="sev sev-low">4 low</span><span class="sev sev-info">2 info</span></div>
+                </div>
+              </div>
+              <div class="preview-finding-item"><span class="sev sev-high">high</span><span>Missing H1 heading</span><em>1 affected</em></div>
+              <div class="preview-finding-item"><span class="sev sev-medium">medium</span><span>Missing canonical URL</span><em>1 affected</em></div>
+              <div class="preview-finding-item"><span class="sev sev-medium">medium</span><span>Missing meta description</span><em>1 affected</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Install · run · inspect</p>
+          <h2 id="install-title">From zero to first report.</h2>
+          <p class="section-lead">Use the release wheel for a fast static audit, or clone the repository for full coverage with optional Lighthouse, Playwright and axe-core tools. Python 3.12+ is required.</p>
+        </div>
+        <div class="install-grid">
+          <article class="install-card reveal">
+            <div class="install-head">
+              <div>
+                <span class="pill pill-green">Quick start</span>
+                <h3>Release wheel</h3>
+              </div>
+              <span class="install-meta">Static checks · no clone</span>
+            </div>
+            <p>Install the published wheel in a virtual environment and run a read-only audit. Without Node.js, Performance and browser-based checks report <code>NOT_RUN</code> and coverage is lower — the report states this clearly.</p>
+            <div class="code-wrap">
+              <div class="code-head"><span class="code-label">bash</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div>
+<pre tabindex="0"><code>python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+U="https://github.com/konnectb/openwebquality/releases/download/"\
+"v0.1.0"
+pip install "$U/openwebquality-0.1.0-py3-none-any.whl"
+openwebquality audit https://example.com --output reports</code></pre>
+            </div>
+            <p class="install-links"><a href="https://github.com/konnectb/openwebquality/releases/tag/v0.1.0">Release notes and assets</a><span aria-hidden="true">·</span><a href="https://github.com/konnectb/openwebquality/blob/main/README.md#quick-start">README quick start</a></p>
+          </article>
+
+          <article class="install-card reveal">
+            <div class="install-head">
+              <div>
+                <span class="pill">Full coverage</span>
+                <h3>From source</h3>
+              </div>
+              <span class="install-meta">Node.js 20+ optional</span>
+            </div>
+            <p>Clone the repository, install in editable mode, then add Playwright Chromium, Lighthouse and axe-core for full coverage. Use <code>pip install -e .</code> if you do not need test tools.</p>
+            <div class="code-wrap">
+              <div class="code-head"><span class="code-label">bash</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div>
+<pre tabindex="0"><code>git clone https://github.com/konnectb/openwebquality.git
+cd openwebquality
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+npm install &amp;&amp; npx playwright install chromium
+openwebquality audit https://example.com --max-pages 1 --delay 0.5 \
+  --lighthouse-runs 3 --format html,json,md,sarif --output reports</code></pre>
+            </div>
+            <p class="install-links"><a href="https://github.com/konnectb/openwebquality/blob/main/README.md#cli-reference">CLI reference</a><span aria-hidden="true">·</span><a href="https://github.com/konnectb/openwebquality/blob/main/README.md#github-action">GitHub Action</a><span aria-hidden="true">·</span><a href="https://github.com/konnectb/openwebquality/blob/main/CONTRIBUTING.md">Contributing</a></p>
+          </article>
+        </div>
+        <div class="install-notes reveal">
+          <div class="note-item"><strong>Expected output</strong><span>HTML, JSON (schema 1.0) and Markdown by default; add <code>sarif</code> to <code>--format</code> for SARIF 2.1.0.</span></div>
+          <div class="note-item"><strong>Median Lighthouse</strong><span><code>--lighthouse-runs 3</code> runs Lighthouse sequentially and reports medians for score, LCP, CLS, TBT and page weight.</span></div>
+          <div class="note-item"><strong>Safe by default</strong><span>Read-only GET requests, bounded crawl and SSRF protection on every URL and redirect hop. Only audit sites you own or are authorized to test.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="docs" aria-labelledby="docs-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Documentation</p>
+          <h2 id="docs-title">Everything is written down.</h2>
+          <p class="section-lead">Rules, scoring, architecture, security model and release history live in the repository — no hidden criteria.</p>
+        </div>
+        <div class="docs-grid">
+          <a class="doc-card reveal" href="https://github.com/konnectb/openwebquality/blob/main/README.md">
+            <span class="doc-kicker">Start here</span><h3>README</h3><p>Install, CLI flags, GitHub Action, scoring overview and responsible auditing.</p>
+          </a>
+          <a class="doc-card reveal" href="https://github.com/konnectb/openwebquality/blob/main/docs/rules.md">
+            <span class="doc-kicker">Rules</span><h3>Rule catalog</h3><p>Every rule ID, severity, evidence and fix guidance across all six modules.</p>
+          </a>
+          <a class="doc-card reveal" href="https://github.com/konnectb/openwebquality/blob/main/docs/scoring.md">
+            <span class="doc-kicker">Scoring</span><h3>Scoring &amp; coverage</h3><p>Fixed penalties, weights and how partial or not-run modules are excluded.</p>
+          </a>
+          <a class="doc-card reveal" href="https://github.com/konnectb/openwebquality/blob/main/docs/architecture.md">
+            <span class="doc-kicker">Architecture</span><h3>Pipeline &amp; security model</h3><p>How the crawler, pure checks and renderers fit together, plus SSRF limits.</p>
+          </a>
+          <a class="doc-card reveal" href="https://github.com/konnectb/openwebquality/blob/main/SECURITY.md">
+            <span class="doc-kicker">Security</span><h3>Security policy</h3><p>Supported versions, scope and private vulnerability reporting via GitHub.</p>
+          </a>
+          <a class="doc-card reveal" href="https://github.com/konnectb/openwebquality/blob/main/CONTRIBUTING.md">
+            <span class="doc-kicker">Community</span><h3>Contributing</h3><p>Development setup, how to add a rule with evidence and tests, pull request rules.</p>
+          </a>
+          <a class="doc-card reveal" href="https://github.com/konnectb/openwebquality/blob/main/docs/beta.md">
+            <span class="doc-kicker">Beta</span><h3>Beta guide</h3><p>Simple steps to test 0.1.0 on your own site and send structured feedback.</p>
+          </a>
+          <a class="doc-card reveal" href="https://github.com/konnectb/openwebquality/releases/tag/v0.1.0">
+            <span class="doc-kicker">Release</span><h3>v0.1.0</h3><p>Wheel and source archive, changelog highlights and known limitations.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contribute" aria-labelledby="contribute-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Community · Beta · Contributions</p>
+          <h2 id="contribute-title">Help shape the next release.</h2>
+          <p class="section-lead">OpenWebQuality is early-stage open source. Honest feedback from developers, SEO professionals and site owners is more useful than vanity metrics.</p>
+        </div>
+        <div class="community-grid">
+          <article class="community-card reveal">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+            <h3>Beta program</h3>
+            <p>Run OpenWebQuality on a site you own, then tell us what worked, what failed and what is missing. Feedback and bug reports are public on GitHub by default.</p>
+            <ol class="step-list">
+              <li><strong>Install and run</strong> the wheel or source flow on your own site.</li>
+              <li><strong>Share structured feedback</strong> with the beta issue form; never include secrets or private customer data.</li>
+              <li><strong>Report bugs</strong> with a minimal HTML fixture or exact command and version.</li>
+            </ol>
+            <div class="community-actions">
+              <a class="btn btn-primary" href="https://github.com/konnectb/openwebquality/issues/new?template=beta_feedback.yml">Send beta feedback</a>
+              <a class="btn btn-ghost" href="https://github.com/konnectb/openwebquality/issues/new?template=bug_report.yml">Report a bug</a>
+            </div>
+            <p class="community-note"><a href="https://github.com/konnectb/openwebquality/blob/main/docs/beta.md">Read the beta guide</a> · Security issues: use <a href="https://github.com/konnectb/openwebquality/blob/main/SECURITY.md">private vulnerability reporting</a>, not a public issue.</p>
+          </article>
+
+          <article class="community-card reveal">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6"/><path d="m16 6 5 6-5 6"/><path d="m13.5 4-3 16"/></svg></span>
+            <h3>Contribute</h3>
+            <p>Small, focused contributions with evidence and offline tests are welcome. No LLM calls, paid APIs, telemetry or claims about AI visibility.</p>
+            <ul class="check-list">
+              <li>Add locale-aware technical SEO rules with EN/ES fixtures</li>
+              <li>Improve structured-data checks and required-field validation</li>
+              <li>Add an axe-core viewport option or accessibility fixtures</li>
+              <li>Improve docs, SARIF upload guidance and Windows/Linux notes</li>
+              <li>Report reproducible bugs with a minimal HTML fixture</li>
+            </ul>
+            <div class="community-actions">
+              <a class="btn btn-secondary" href="https://github.com/konnectb/openwebquality/blob/main/CONTRIBUTING.md">Contributing guide</a>
+              <a class="btn btn-ghost" href="https://github.com/konnectb/openwebquality/issues">Issues</a>
+            </div>
+            <p class="community-note">Read <a href="https://github.com/konnectb/openwebquality/blob/main/AGENTS.md">AGENTS.md</a> and <a href="https://github.com/konnectb/openwebquality/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a> before opening a pull request.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section license-section" aria-labelledby="license-title">
+      <div class="container license-card reveal">
+        <div>
+          <p class="eyebrow">Open source · MIT License</p>
+          <h2 id="license-title">Free to use, inspect, modify and share.</h2>
+          <p>OpenWebQuality is released under the MIT License © 2026 Konnect Business LLC. Keep the copyright and license notices, and respect third-party notices for Lighthouse, Playwright, axe-core and their dependencies.</p>
+        </div>
+        <div class="license-actions">
+          <a class="btn btn-secondary" href="https://github.com/konnectb/openwebquality/blob/main/LICENSE">Read LICENSE</a>
+          <a class="btn btn-ghost" href="https://github.com/konnectb/openwebquality/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M8.5 11.2l1.8 1.8 3.1-3.6"/></svg></span>
+          <span class="brand-text">OpenWebQuality</span>
+        </a>
+        <p>Reproducible, evidence-backed web quality and AI-search readiness audits.</p>
+        <p class="footer-small">MIT © 2026 Konnect Business LLC. No trackers, no cookies, no external requests.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/konnectb/openwebquality">GitHub repository</a></li>
+            <li><a href="https://github.com/konnectb/openwebquality/releases/tag/v0.1.0">Release v0.1.0</a></li>
+            <li><a href="https://github.com/konnectb/openwebquality/issues">Issues &amp; feedback</a></li>
+            <li><a href="https://github.com/konnectb/openwebquality/blob/main/HANDOFF.md">Technical handoff</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="#dimensions">Six dimensions</a></li>
+            <li><a href="demo/report.html">Live demo report</a></li>
+            <li><a href="#install">Installation</a></li>
+            <li><a href="#contribute">Beta &amp; contributions</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

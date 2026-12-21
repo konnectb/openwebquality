@@ -16,6 +16,9 @@ Last updated: 2026-12-21. Applies to OpenWebQuality `0.1.0`.
 - Public repository: `https://github.com/konnectb/openwebquality` (branch `main`, MIT License, remote `origin`).
 - Release: [`v0.1.0`](https://github.com/konnectb/openwebquality/releases/tag/v0.1.0) is published on tag `v0.1.0`, which points to commit `d32b4acbbe11b6805dd6910f722c0f85cee106ff`. That commit passed CI run [50890259134](https://github.com/konnectb/openwebquality/actions/runs/50890259134) (success). CI runs on pushes and pull requests.
 - Verified remotely: anonymous repository access returns HTTP 200; the release wheel installs and runs in a clean environment; the composite action passed from an independent consumer workflow using `konnectb/openwebquality@v0.1.0`.
+- Public documentation site: `https://konnectb.github.io/openwebquality/` deployed from `site/` by `.github/workflows/pages.yml` with GitHub Pages Actions artifacts. The site includes a real `example.com` demo report (`site/demo/report.html`, JSON, Markdown and SARIF), installation steps, six dimensions, docs links, beta guide and MIT license information.
+- Installation paths: the release wheel runs static checks; full coverage (Playwright render, axe-core, Lighthouse) needs a source checkout with Node.js 20+ and `npm install && npx playwright install chromium`.
+- Beta program: `docs/beta.md` plus issue form `.github/ISSUE_TEMPLATE/beta_feedback.yml`; issue chooser links to docs, beta guide and private vulnerability reporting.
 - PyPI, npm and case-study publication: `NOT_RUN`. Case-study drafts and private audit evidence stay outside this repository until approved. Never copy private data, secrets or customer information into this repository.
 
 ## Implemented in 0.1.0
@@ -75,7 +78,7 @@ openwebquality audit https://example.com \
 
 ## Next steps
 
-1. Maintainers: review and authorize publication. Then create the public repository under the approved account or organization, commit, push, verify GitHub Actions and publish release `v0.1.0`.
+1. Maintainers: monitor CI and Pages deployments, triage beta feedback and bug reports, and keep rules and docs evidence-based.
 2. Publish a read-only case study only after the text is approved. Never invent stars, users, downloads or contribution metrics.
 3. Candidate improvements: configurable rule severity/thresholds, more locale-aware checks, expanded axe-core viewports, SARIF upload guidance and broader tests.
 4. Keep the project independent: no LLM calls, paid APIs, telemetry or mandatory accounts.
@@ -88,4 +91,5 @@ openwebquality audit https://example.com \
 - [x] Commit and push `main`; verify the CI workflow result on GitHub.
 - [x] Create tag and GitHub release `v0.1.0`; verify the built artifact.
 - [x] Set repository description and topics; enable private vulnerability reporting.
+- [x] Publish the documentation site on GitHub Pages and add the beta feedback form.
 - [ ] Publish the case study only with approved wording.

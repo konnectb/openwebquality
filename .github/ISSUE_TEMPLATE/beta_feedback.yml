@@ -1,0 +1,130 @@
+name: Beta feedback
+description: Share structured feedback from testing OpenWebQuality 0.1.0 on a site you own or are authorized to test.
+title: "[Beta]: "
+labels: ["beta"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing OpenWebQuality. Feedback is public. Do not include secrets, API keys, cookies, private customer data, internal URLs, personal file paths or sensitive findings from third-party sites. For vulnerabilities, follow SECURITY.md instead of opening a public issue.
+  - type: dropdown
+    id: role
+    attributes:
+      label: How do you use the web?
+      options:
+        - Developer
+        - SEO or AI-search professional
+        - Site owner or founder
+        - Agency or consultant
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: site-type
+    attributes:
+      label: What kind of site did you test?
+      placeholder: "e.g. marketing site, local business, documentation, e-commerce"
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How did you install OpenWebQuality?
+      options:
+        - Release wheel
+        - Cloned from source
+        - GitHub Action
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command(s) and flags used
+      description: Remove private URLs or data before sharing.
+      render: bash
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: OpenWebQuality version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: node-tools
+    attributes:
+      label: Were optional Node tools available (Playwright, axe-core, Lighthouse)?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked well?
+      description: Installation, report clarity, speed, evidence quality, docs, or anything else.
+    validations:
+      required: true
+  - type: textarea
+    id: problems
+    attributes:
+      label: What failed, looked wrong or felt confusing?
+      description: Include false positives or false negatives with the rule ID if known, and whether coverage or limits were clear.
+    validations:
+      required: true
+  - type: textarea
+    id: missing
+    attributes:
+      label: What is missing for your workflow?
+      description: Optional. Keep it specific; feature requests are welcome but not guaranteed.
+    validations:
+      required: false
+  - type: dropdown
+    id: reuse
+    attributes:
+      label: Would you use it again on another project?
+      options:
+        - "Yes"
+        - Maybe
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: quote
+    attributes:
+      label: May we quote your public feedback with your GitHub handle?
+      options:
+        - Only in the issue thread
+        - "No"
+        - "Yes, in launch materials"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I removed secrets, private customer data and personal file paths from this feedback.
+          required: true
+        - label: I tested a site I own or am authorized to audit.
+          required: true
+        - label: This is not a security vulnerability report (see SECURITY.md).
+          required: true
+        - label: I understand this feedback is public on GitHub.
+          required: true
