@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from typing import Any
 
 DEFAULT_USER_AGENT = "OpenWebQuality/0.1.0 (read-only web quality audit bot)"
@@ -49,6 +49,9 @@ class AuditOptions:
     check_links: int = 10
     user_agent: str = DEFAULT_USER_AGENT
     node_bin: str = "node"
+    # Owner-declared profile URLs by platform (facebook, instagram, ...).
+    # Validated for shape/consistency only; profiles are never fetched.
+    declared_profiles: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if not 1 <= self.max_pages <= 25:

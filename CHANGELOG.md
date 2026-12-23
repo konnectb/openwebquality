@@ -6,6 +6,12 @@ All notable changes to OpenWebQuality are documented here. Format follows Keep a
 
 ### Added
 
+- Entity identity checks in Social / Meta (Phase 1): per-platform profile URL
+  validators for Facebook, Instagram, TikTok, YouTube, WhatsApp, Google Maps,
+  LinkedIn and X; owner-declared profiles via `--profiles owq.toml` or repeatable
+  `--profile platform=url`; triangulation of declared vs visible vs schema
+  `sameAs` (mismatch, not-connected, undeclared), handle consistency, business
+  name/logo and favicon checks. Profiles are never fetched or scraped.
 - Social / Meta check module (seventh dimension, weight 12%; other module weights
   rebalanced to keep the total at 100%): Open Graph completeness, `og:url`,
   `og:locale` format/language agreement, `og:locale:alternate` coverage on

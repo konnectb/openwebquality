@@ -11,6 +11,7 @@ from . import __version__
 from .audit import run_audit
 from .config import AuditOptions
 from .crawler import CrawlError
+from .profiles import load_profiles_file, parse_profile_argument
 from .report import render_html, render_json, render_markdown, render_sarif
 from .scoring import comparison_regressions, findings_at_or_above
 
@@ -51,6 +52,12 @@ def build_parser() -> argparse.ArgumentParser:
                        help="Number of sequential Lighthouse runs; the median is used (1-5, default 1).")
     audit.add_argument("--owner-authorized", action="store_true",
                        help="Allow crawling paths disallowed by robots.txt (only for sites you own or are authorized to audit).")
+    audit.add_argument("--profiles", metavar="OWQ_TOML",
+                       help="TOML file with owner-declared profile URLs ([profiles] facebook = \"...\"). "
+                            "Validated for shape and consistency; profiles are never fetched.")
+    audit.add_argument("--profile", action="append", default=[], metavar="PLATFORM=URL",
+                       help="Owner-declared profile URL, repeatable. Platforms: facebook, instagram, "
+                            "tiktok, youtube, whatsapp, google_maps, linkedin, x.")
     audit.add_argument("--allow-private", action="store_true",
                        help="Allow loopback/private targets. Only for local tests and fixtures; never for untrusted URLs.")
     return parser
@@ -139,6 +146,10 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_ERROR
     try:
         formats = _parse_formats(args.formats)
+        declared_profiles = load_profiles_file(args.profiles) if args.profiles else {}
+        for item in args.profile:
+            platform, url = parse_profile_argument(item)
+            declared_profiles[platform] = url
         options = AuditOptions(
             max_pages=args.max_pages,
             timeout=args.timeout,
@@ -149,6 +160,7 @@ def main(argv: list[str] | None = None) -> int:
             lighthouse=args.lighthouse,
             lighthouse_runs=args.lighthouse_runs,
             check_links=args.check_links,
+            declared_profiles=declared_profiles,
         )
         baseline = _load_baseline(args.compare) if args.compare else None
     except ValueError as exc:

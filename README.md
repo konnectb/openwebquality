@@ -115,7 +115,7 @@ The action installs the Python package and, when `node-tools` is `true`, Playwri
 | Technical SEO | title, meta description, H1, canonical, hreflang, noindex, robots.txt, sitemap, broken internal links | HTTP + served HTML |
 | AI Search Readiness | robots rules per AI bot, live bot probes, HTML vs rendered content, thin content, heading structure, `llms.txt` | HTTP + Playwright |
 | Structured Data | JSON-LD presence, syntax, WebSite/Organization/business types, required fields, URL consistency | served HTML |
-| Social / Meta | Open Graph completeness, og:url, og:locale + alternates for multilingual pages, og:image dimensions/reachability/weight, Twitter/X card, twitter:site, fb:app_id, schema sameAs vs visible profile links | served HTML + one bounded og:image probe |
+| Social / Meta | Open Graph completeness, og:url, og:locale + alternates for multilingual pages, og:image dimensions/reachability/weight, Twitter/X card, twitter:site, fb:app_id, entity triangulation of declared profiles (`--profiles owq.toml` / `--profile platform=url`) vs visible links vs schema sameAs for Facebook, Instagram, TikTok, YouTube, WhatsApp and Google Maps (shape/consistency only, profiles never fetched), handle consistency, schema name/logo, favicon | served HTML + one bounded og:image probe |
 | Accessibility | `lang`, image alt, form labels, heading order, link names, iframe titles, axe-core rules | served HTML + axe-core |
 | Performance | Lighthouse mobile score, LCP, CLS, TBT, page weight | local Lighthouse |
 | Basic Security | HTTPS, HSTS, CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame protection, mixed content, cookie flags | HTTP headers + HTML |
