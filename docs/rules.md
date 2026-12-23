@@ -128,7 +128,7 @@ Configuration review of the main page response. Not a penetration test.
 | `sec_https_missing` | high | Final URL is not HTTPS |
 | `sec_hsts_missing` | medium | HTTPS page without `Strict-Transport-Security` |
 | `sec_csp_missing` | medium | Missing `Content-Security-Policy` |
-| `sec_csp_weak` | low | CSP contains `unsafe-inline` or `unsafe-eval` |
+| `sec_csp_weak` | low / info | Directive-aware CSP parsing (with `default-src` fallback): `unsafe-inline`/`unsafe-eval` effective for scripts (`script-src`/`default-src`) is `low`; `unsafe-inline` effective only for styles (`style-src`) is `info` and never reduces the score; unsafe tokens in unrelated directives are ignored |
 | `sec_x_content_type_options_missing` | low | Missing `X-Content-Type-Options: nosniff` |
 | `sec_referrer_policy_missing` | low | Missing `Referrer-Policy` |
 | `sec_permissions_policy_missing` | info | Missing `Permissions-Policy` |
