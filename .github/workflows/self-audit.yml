@@ -1,0 +1,90 @@
+name: Self-audit (konnectb.com)
+
+# Weekly dogfooding audit of our own site (owner-authorized, read-only).
+# Safeguards: robots.txt is respected (no --owner-authorized bypass),
+# identifiable default user-agent, 1s delay between requests, small page
+# cap, social profiles are declared for shape/consistency checks only and
+# are never fetched. Measures readiness only; no ranking/sales promises.
+
+on:
+  schedule:
+    # Sundays 15:00 UTC (morning in America/Los_Angeles), aligned with the
+    # weekly measurement review.
+    - cron: "0 15 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: self-audit
+  cancel-in-progress: false
+
+jobs:
+  self-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install OpenWebQuality from this repository
+        run: python -m pip install .
+
+      - name: Audit konnectb.com (own site, robots respected)
+        run: |
+          openwebquality audit https://konnectb.com/ \
+            --max-pages 5 \
+            --delay 1.0 \
+            --check-links 10 \
+            --render off \
+            --lighthouse off \
+            --format html,json,md,sarif \
+            --profile facebook=https://www.facebook.com/konnectbusa \
+            --profile instagram=https://www.instagram.com/konnectbusa \
+            --output self-audit-report
+
+      - name: Publish score to job summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path("self-audit-report/report.json")
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if not p.exists():
+              text = "## Self-audit\n\nReport was not generated; see job log.\n"
+          else:
+              data = json.loads(p.read_text(encoding="utf-8"))
+              overall = data.get("overall", {})
+              score = overall.get("score")
+              grade = overall.get("grade", "")
+              coverage = overall.get("coverage_percent", "")
+              lines = ["## Self-audit: konnectb.com", ""]
+              lines.append(f"**Score:** {score}/100 ({grade}) · coverage {coverage}%")
+              lines.append("")
+              lines.append("| Module | Score |")
+              lines.append("|---|---|")
+              for m in data.get("modules", []):
+                  lines.append(f"| {m.get('name', m.get('id', ''))} | {m.get('score')} |")
+              lines.append("")
+              lines.append("Readiness only — not a ranking, citation, or sales guarantee.")
+              text = "\n".join(lines) + "\n"
+          if summary:
+              with open(summary, "a", encoding="utf-8") as fh:
+                  fh.write(text)
+          print(text)
+          PY
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: self-audit-konnectb
+          path: self-audit-report/
+          if-no-files-found: ignore
+          retention-days: 90
