@@ -61,6 +61,11 @@ How the page renders when shared on Facebook, Instagram, WhatsApp and X/Twitter.
 The main page `og:image` is fetched once by the crawler (bounded, SSRF-validated)
 for reachability and byte weight; all other rules are pure over served HTML.
 `fb:app_id` and `twitter:site` are recommendations (`info`) and never reduce a score.
+Entity identity triangulates three legitimate sources — owner-declared profiles
+(`--profiles owq.toml` or `--profile platform=url`), visible profile links and
+schema `sameAs` — for Facebook, Instagram, TikTok, YouTube, WhatsApp, Google
+Maps, LinkedIn and X. Profiles are never fetched or scraped; only URL shape
+and cross-source consistency are checked.
 
 | Rule ID | Severity | What it checks |
 | --- | --- | --- |
@@ -78,6 +83,15 @@ for reachability and byte weight; all other rules are pure over served HTML.
 | `social_sameas_invalid` | low | Schema `sameAs` contains non-HTTPS profile URLs |
 | `social_profiles_missing` | low | No social profiles in schema `sameAs` and no visible social profile links |
 | `social_sameas_incomplete` | info | Visible social links exist but are not declared in schema `sameAs` |
+| `social_profile_url_invalid` | low | Declared, visible or `sameAs` URL is not a canonical business profile (share/video/post/group/malformed; Facebook `profile.php?id=`, Instagram `/p/`, TikTok short link, YouTube video link, invalid WhatsApp number, declared platform mismatch) |
+| `social_profile_url_noncanonical` | info | Profile URL resolves but is not canonical (http, mobile host, tracking parameters, legacy/short link, deep profile path) |
+| `social_profile_mismatch` | medium | Declared profiles, visible links and `sameAs` point to different accounts on the same platform |
+| `social_profile_not_connected` | low / info | Owner-declared profile missing as visible link and/or in `sameAs` (low); without declared profiles, visible profile missing from `sameAs` (info). WhatsApp needs the visible link only |
+| `social_profile_undeclared` | info | Site links a platform absent from the owner-declared profile list |
+| `social_handle_inconsistent` | info | Handles differ across Facebook/Instagram/TikTok/YouTube/X |
+| `social_entity_name_mismatch` | low | `og:site_name` differs from business schema name (legal suffixes ignored) |
+| `social_entity_logo_missing` | info | Business JSON-LD has no `logo` |
+| `social_favicon_missing` | info | No favicon link declared |
 
 ## Accessibility (`accessibility`)
 

@@ -438,7 +438,7 @@ def test_attr_ci_matches_case_preserved_attribute_names():
 def test_social_meta_good_fixture_is_clean(good_html, default_options):
     result = social_meta.run(make_crawl(good_html), default_options)
     assert result.status == "completed"
-    assert result.checks_run == result.checks_total == 9
+    assert result.checks_run == result.checks_total == 13
     assert result.score == 100
     assert result.findings == []
 

@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 from typing import Any
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin
 
 from ..config import AuditOptions
 from ..crawler import CrawlResult, PageData
@@ -27,20 +27,12 @@ from .common import (
     meta_contents,
     rel_tokens,
 )
+from .entity import run_entity_checks, visible_profile_refs
 
 OG_REQUIRED = ("og:title", "og:description", "og:type", "og:url", "og:image")
 TWITTER_CARDS = {"summary", "summary_large_image", "app", "player"}
 LOCALE_RE = re.compile(r"^[a-z]{2,3}_[A-Z0-9]{2,3}$")
 TWITTER_HANDLE_RE = re.compile(r"^@[A-Za-z0-9_]{1,15}$")
-SOCIAL_HOSTS = (
-    "facebook.com",
-    "instagram.com",
-    "x.com",
-    "twitter.com",
-    "linkedin.com",
-    "youtube.com",
-    "tiktok.com",
-)
 # Share images above this size slow down previews on mobile connections and
 # messaging apps; 1200x630 compressed well usually stays far below it.
 OG_IMAGE_HEAVY_BYTES = 500_000
@@ -107,23 +99,13 @@ def _same_as_urls(pages: list[PageData]) -> list[str]:
 
 
 def _social_link_urls(pages: list[PageData]) -> list[str]:
-    urls: list[str] = []
-    for page in pages:
-        soup = make_soup(page)
-        for anchor in soup.find_all("a"):
-            href = str(attr_ci(anchor, "href") or "").strip()
-            if not _is_absolute_http(href):
-                continue
-            host = (urlsplit(href).hostname or "").lower()
-            if any(host == social or host.endswith("." + social) for social in SOCIAL_HOSTS):
-                urls.append(href)
-    return urls
+    return [ref.url for ref in visible_profile_refs(pages)]
 
 
 def run(crawl: CrawlResult, options: AuditOptions) -> ModuleResult:
     collector = FindingCollector("social_meta")
     notes: list[str] = []
-    total = 9
+    total = 13
     ran = 0
     html = html_pages(crawl.pages)
     if not html:
@@ -404,7 +386,7 @@ def run(crawl: CrawlResult, options: AuditOptions) -> ModuleResult:
             "Use the full https:// profile URL for every sameAs entry.",
             crawl.final_url, {"invalid_same_as": invalid_same_as[:6]},
         )
-    if not same_as and not social_links:
+    if not same_as and not social_links and not options.declared_profiles:
         collector.add(
             "social_profiles_missing", "low", "No social profiles declared or linked",
             "Neither schema sameAs nor visible links connect this site to its Facebook, "
@@ -421,6 +403,13 @@ def run(crawl: CrawlResult, options: AuditOptions) -> ModuleResult:
             "Copy the official profile URLs into sameAs in the business JSON-LD.",
             crawl.final_url, {"social_links": social_links[:6]},
         )
+
+    # 10-13. Entity identity: profile validators, declared/visible/sameAs
+    # triangulation, handle consistency, schema name/logo and favicon.
+    jsonld_entities = [entity for page in html for entity in _jsonld_entities(page)]
+    ran += run_entity_checks(
+        collector, crawl, html, soups, main, options, same_as, jsonld_entities
+    )
 
     return finalize_module(
         "social_meta", collector.findings(), checks_total=total, checks_run=ran, notes=notes
