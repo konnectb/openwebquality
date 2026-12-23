@@ -81,13 +81,13 @@ def test_partial_module_has_score_but_is_excluded_from_overall():
 
 
 def test_weighted_overall_uses_completed_modules_only():
-    technical = finalize_module("technical_seo", [], checks_total=10, checks_run=10)  # 100, weight .22
+    technical = finalize_module("technical_seo", [], checks_total=10, checks_run=10)  # 100, weight .20
     security = finalize_module("security", [_finding("sec_hsts_missing", "high", "security")],
-                               checks_total=9, checks_run=9)  # 82, weight .12
+                               checks_total=9, checks_run=9)  # 82, weight .10
     ai_partial = finalize_module("ai_readiness", [], checks_total=5, checks_run=4)  # partial, excluded
     performance = finalize_module("performance", [], checks_total=1, checks_run=0)  # not run
     overall = compute_overall([technical, ai_partial, security, performance])
-    expected = round((100 * 0.22 + 82 * 0.12) / (0.22 + 0.12))
+    expected = round((100 * 0.20 + 82 * 0.10) / (0.20 + 0.10))
     assert overall.score == expected
     assert overall.grade == "A"
     assert overall.coverage_percent == 50

@@ -55,6 +55,30 @@ Scope: technical readiness only. Does not measure citations, rankings or visibil
 | `sd_required_fields_missing` | medium | Missing required fields: WebSite/Organization `name`, `url`; LocalBusiness `name`, `address`; specific `*Service` `name` |
 | `sd_url_mismatch` | low | Entity `url` points to another origin |
 
+## Social / Meta (`social_meta`)
+
+How the page renders when shared on Facebook, Instagram, WhatsApp and X/Twitter.
+The main page `og:image` is fetched once by the crawler (bounded, SSRF-validated)
+for reachability and byte weight; all other rules are pure over served HTML.
+`fb:app_id` and `twitter:site` are recommendations (`info`) and never reduce a score.
+
+| Rule ID | Severity | What it checks |
+| --- | --- | --- |
+| `social_og_missing` | medium | Missing any of `og:title`, `og:description`, `og:type`, `og:url`, `og:image` |
+| `social_og_url_invalid` | low | `og:url` is relative or points to another origin |
+| `social_og_locale_invalid` | low | `og:locale` missing, not in `language_TERRITORY` form (for example `en_US`), or its language disagrees with `<html lang>` |
+| `social_og_locale_alternate_missing` | low | Hreflang declares several languages but `og:locale:alternate` does not cover the other languages |
+| `social_og_image_dimensions` | low | `og:image:width`/`height` missing or declared below 600x315 (1200x630 recommended) |
+| `social_og_image_unreachable` | medium | Main page `og:image` probe returned an error status, a fetch error, or a non-image content type |
+| `social_og_image_heavy` | low | Main page `og:image` weighs more than 500,000 bytes |
+| `social_twitter_card_missing` | low | `twitter:card` missing/invalid, or card title/description/image missing from both Twitter and Open Graph tags |
+| `social_twitter_site_missing` | info | `twitter:site` missing or not a valid `@handle` |
+| `social_fb_app_id_missing` | info | No `fb:app_id` declared (optional; never invent one) |
+| `social_fb_app_id_invalid` | low | `fb:app_id` is not numeric |
+| `social_sameas_invalid` | low | Schema `sameAs` contains non-HTTPS profile URLs |
+| `social_profiles_missing` | low | No social profiles in schema `sameAs` and no visible social profile links |
+| `social_sameas_incomplete` | info | Visible social links exist but are not declared in schema `sameAs` |
+
 ## Accessibility (`accessibility`)
 
 Static rules run on all crawled HTML pages. The axe-core rule set runs on the main page in a desktop viewport.

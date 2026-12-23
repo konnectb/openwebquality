@@ -147,7 +147,9 @@ def test_cli_audit_writes_reports_and_respects_policy(local_site, tmp_path, caps
     assert "ai_readiness" not in report["overall"]["scored_modules"]
     assert "performance" not in report["overall"]["scored_modules"]
     assert report["overall"]["is_partial"] is True
-    assert set(report["overall"]["scored_modules"]) == {"technical_seo", "structured_data", "security"}
+    assert set(report["overall"]["scored_modules"]) == {
+        "technical_seo", "structured_data", "social_meta", "security"
+    }
 
     technical = {f["rule_id"]: f for f in modules["technical_seo"]["findings"]}
     assert "seo_broken_internal_links" in technical
@@ -294,3 +296,48 @@ def test_crawler_max_pages_one_only_fetches_homepage(local_site, tmp_path, capsy
     assert any(f["rule_id"] == "seo_broken_internal_links" for f in technical["findings"])
     requested_paths = [path for path, _ua in local_site.requests]
     assert "/private" not in requested_paths
+
+
+def test_cli_probes_og_image_for_social_module(local_site, tmp_path, capsys):
+    base = local_site.base_url
+    local_site.set_route(
+        "/",
+        200,
+        f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+        <title>Local Test Site | Quality Fixture</title>
+        <meta name="description" content="A local fixture page used to test the social module probe.">
+        <link rel="canonical" href="{base}/">
+        <meta property="og:title" content="Local Test Site">
+        <meta property="og:description" content="Local fixture share description.">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="{base}/">
+        <meta property="og:locale" content="en_US">
+        <meta property="og:image" content="{base}/og.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        </head><body><h1>Local fixture homepage</h1>
+        <p>Enough visible text for the audit checks to treat this as a real page
+        while the crawler probes the declared share image exactly once.</p>
+        </body></html>""",
+    )
+    local_site.set_route("/og.png", 200, "fake-png-bytes", {"Content-Type": "image/png"})
+    out_dir = tmp_path / "social"
+    code, _out, err = _run_cli(
+        [
+            "audit", base + "/", "--allow-private", "--delay", "0",
+            "--render", "off", "--lighthouse", "off", "--max-pages", "1",
+            "--format", "json", "--output", str(out_dir),
+        ],
+        capsys,
+    )
+    assert code == 0, err
+    report = json.loads((out_dir / "report.json").read_text(encoding="utf-8"))
+    modules = {item["module"]: item for item in report["modules"]}
+    assert modules["social_meta"]["status"] == "completed"
+    social_rules = {f["rule_id"] for f in modules["social_meta"]["findings"]}
+    assert "social_og_image_unreachable" not in social_rules
+    assert "social_og_image_heavy" not in social_rules
+    assert "social_og_missing" not in social_rules
+    requested_paths = [path for path, _ua in local_site.requests]
+    assert requested_paths.count("/og.png") == 1

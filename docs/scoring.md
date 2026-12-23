@@ -41,12 +41,13 @@ Weights:
 
 | Module | Weight |
 | --- | --- |
-| Technical SEO | 0.22 |
-| AI Search Readiness | 0.20 |
-| Structured Data | 0.12 |
-| Accessibility | 0.16 |
-| Performance | 0.18 |
-| Basic Security | 0.12 |
+| Technical SEO | 0.20 |
+| AI Search Readiness | 0.18 |
+| Structured Data | 0.10 |
+| Social / Meta | 0.12 |
+| Accessibility | 0.14 |
+| Performance | 0.16 |
+| Basic Security | 0.10 |
 
 ```text
 overall_score = round( sum(module_score * weight for completed modules) / sum(weight for completed modules) )

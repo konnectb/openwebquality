@@ -12,11 +12,13 @@ CLI (audit)
        - sitemap (robots.txt first, then /sitemap.xml)
        - one live probe per AI bot user agent (one retry on 429/502/503/504)
        - bounded internal link checks
+       - main page og:image probe (reachability + byte weight, SSRF-validated)
        - optional Playwright render
        - optional axe-core scan
        - optional Lighthouse mobile audit
   -> pure check modules (no network inside):
-       technical_seo, ai_readiness, structured_data, accessibility, performance, security
+       technical_seo, ai_readiness, structured_data, social_meta, accessibility,
+       performance, security
   -> scoring (completed modules only) + optional baseline comparison
   -> reports: report.json, report.html, report.md (optional report.sarif)
 ```
@@ -34,7 +36,7 @@ src/openwebquality/
   scoring.py        Deterministic penalties, overall score, comparison, gates
   crawler.py        HttpClient, rate limiter, crawler, extra probes, optional tools
   tools.py          Adapters for Node helpers; returns NOT_RUN when unavailable
-  checks/           Six check modules and shared FindingCollector
+  checks/           Seven check modules and shared FindingCollector
   report/           JSON, Markdown, SARIF 2.1.0 and self-contained HTML renderers
   templates/        report.css (embedded into the HTML report)
 node/
@@ -67,7 +69,7 @@ Residual risk: DNS rebinding between validation and connection is not fully elim
 
 - Read-only `GET` requests. No POST, authentication, form submission or exploit checks.
 - Maximum pages: 1–25.
-- Maximum response size: 2 MB for pages, smaller caps for robots.txt, sitemap, llms.txt, bot probes and link checks. Truncation is recorded.
+- Maximum response size: 2 MB for pages and the og:image probe, smaller caps for robots.txt, sitemap, llms.txt, bot probes and link checks. Truncation is recorded.
 - Per-target minimum delay (`--delay`, default 0.5 s) through a shared rate limiter.
 - Redirect limit: 5.
 - Internal link checks: bounded by `--check-links` (0–50, default 10).

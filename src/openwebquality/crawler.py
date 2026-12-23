@@ -40,6 +40,7 @@ class FetchResponse:
     truncated: bool = False
     elapsed_ms: int = 0
     redirects: list[str] = field(default_factory=list)
+    byte_count: int = 0
 
     def header(self, name: str) -> str | None:
         values = self.headers.get(name.lower())
@@ -105,6 +106,7 @@ class CrawlResult:
     sitemap: dict[str, Any] = field(default_factory=dict)
     bot_probes: dict[str, dict[str, Any]] = field(default_factory=dict)
     internal_links: dict[str, Any] = field(default_factory=dict)
+    social_image: dict[str, Any] = field(default_factory=dict)
     rendered: dict[str, Any] = field(default_factory=lambda: {"status": "not_run", "reason": "Not run."})
     axe: dict[str, Any] = field(default_factory=lambda: {"status": "not_run", "reason": "Not run."})
     lighthouse: dict[str, Any] = field(default_factory=lambda: {"status": "not_run", "reason": "Not run."})
@@ -223,6 +225,7 @@ class HttpClient:
                         truncated=truncated,
                         elapsed_ms=int((time.monotonic() - start) * 1000),
                         redirects=redirects,
+                        byte_count=len(raw),
                     )
             except SecurityError:
                 raise
@@ -303,6 +306,22 @@ def _run_lighthouse(client: HttpClient, url: str, options: AuditOptions, node_bi
             except SecurityError as exc:
                 return {"status": "not_run", "reason": f"Lighthouse final URL blocked by SSRF policy: {exc}"}
     return result
+
+
+def _og_image_url(page: PageData) -> str:
+    """Return the main page og:image URL, matching attribute names case-insensitively."""
+    try:
+        soup = BeautifulSoup(page.body, "html.parser")
+    except Exception:
+        return ""
+    for meta in soup.find_all("meta"):
+        attrs = {str(key).lower(): value for key, value in (meta.attrs or {}).items()}
+        key = str(attrs.get("property") or attrs.get("name") or "").strip().lower()
+        if key == "og:image":
+            content = str(attrs.get("content") or "").strip()
+            if content:
+                return urljoin(page.final_url, content)
+    return ""
 
 
 def crawl(target: str, options: AuditOptions, *, transport: httpx.BaseTransport | None = None,
@@ -519,6 +538,46 @@ def crawl(target: str, options: AuditOptions, *, transport: httpx.BaseTransport 
             "skipped_by_robots": len(skipped_by_robots),
             "available": main_ok,
         }
+
+        # Social share image probe (main page og:image only, bounded GET).
+        og_image = _og_image_url(main) if main_ok else ""
+        if not main_ok:
+            result.social_image = {
+                "url": None, "status": None, "content_type": None, "bytes": None,
+                "truncated": False, "error": f"Main page returned HTTP {main.status_code}.",
+            }
+        elif not og_image:
+            result.social_image = {
+                "url": None, "status": None, "content_type": None, "bytes": None,
+                "truncated": False, "error": None,
+            }
+        elif (
+            robots is not None
+            and not options.owner_authorized
+            and same_origin(main.final_url, og_image)
+            and not robots.is_allowed(options.user_agent, path_of(og_image))
+        ):
+            result.social_image = {
+                "url": og_image, "status": None, "content_type": None, "bytes": None,
+                "truncated": False,
+                "error": "og:image path is disallowed by robots.txt for this user agent.",
+            }
+        else:
+            try:
+                image_response = client.get(og_image, max_bytes=2_000_000)
+                result.social_image = {
+                    "url": image_response.final_url,
+                    "status": image_response.status_code,
+                    "content_type": image_response.header("content-type"),
+                    "bytes": image_response.byte_count,
+                    "truncated": image_response.truncated,
+                    "error": None,
+                }
+            except (FetchError, SecurityError) as exc:
+                result.social_image = {
+                    "url": og_image, "status": None, "content_type": None, "bytes": None,
+                    "truncated": False, "error": str(exc),
+                }
 
         # Optional tools. Disabled when the main page failed.
         if main_ok:
