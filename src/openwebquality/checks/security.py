@@ -15,6 +15,76 @@ from ..scoring import finalize_module
 from .common import FindingCollector, html_pages, make_soup
 
 
+def _parse_csp(csp: str) -> dict[str, set[str]]:
+    """Parse a CSP header into {directive: {source tokens}}.
+
+    Directive names and keyword tokens are case-insensitive and keywords are
+    normally quoted (``'unsafe-inline'``), so tokens are lowercased and
+    unquoted for exact matching. Exact token matching avoids flagging a host
+    such as ``https://unsafe-inline.example.com``. Per the CSP spec, the
+    first occurrence of a duplicated directive wins.
+    """
+    directives: dict[str, set[str]] = {}
+    for part in csp.split(";"):
+        tokens = part.split()
+        if not tokens:
+            continue
+        name = tokens[0].lower()
+        if name in directives:
+            continue
+        directives[name] = {token.strip("'\"").lower() for token in tokens[1:]}
+    return directives
+
+
+def _effective_directive(
+    directives: dict[str, set[str]], *names: str
+) -> tuple[str, set[str]] | None:
+    """Return the first present directive in a CSP fallback chain."""
+    for name in names:
+        if name in directives:
+            return name, directives[name]
+    return None
+
+
+def _csp_unsafe_directives(csp: str) -> dict[str, list[str]]:
+    """Locate effective unsafe script/style allowances, honoring fallbacks.
+
+    ``script-src-elem``/``script-src-attr`` fall back to ``script-src`` and
+    then ``default-src`` (likewise for styles), so ``'unsafe-inline'`` in
+    ``default-src`` is not a script weakness when ``script-src`` overrides
+    it, but is a style weakness when no style directive overrides it.
+    ``'unsafe-eval'`` only governs script execution, and ``'unsafe-inline'``
+    in unrelated directives (e.g. ``img-src``) has no effect, so neither is
+    reported.
+    """
+    directives = _parse_csp(csp)
+    script_inline: list[str] = []
+    for chain in (
+        ("script-src-elem", "script-src", "default-src"),
+        ("script-src-attr", "script-src", "default-src"),
+    ):
+        effective = _effective_directive(directives, *chain)
+        if effective and "unsafe-inline" in effective[1] and effective[0] not in script_inline:
+            script_inline.append(effective[0])
+    script_eval: list[str] = []
+    effective_script = _effective_directive(directives, "script-src", "default-src")
+    if effective_script and "unsafe-eval" in effective_script[1]:
+        script_eval.append(effective_script[0])
+    style_inline: list[str] = []
+    for chain in (
+        ("style-src-elem", "style-src", "default-src"),
+        ("style-src-attr", "style-src", "default-src"),
+    ):
+        effective = _effective_directive(directives, *chain)
+        if effective and "unsafe-inline" in effective[1] and effective[0] not in style_inline:
+            style_inline.append(effective[0])
+    return {
+        "script_unsafe_inline_directives": script_inline,
+        "script_unsafe_eval_directives": script_eval,
+        "style_unsafe_inline_directives": style_inline,
+    }
+
+
 def run(crawl: CrawlResult, options: AuditOptions) -> ModuleResult:
     collector = FindingCollector("security")
     notes = [
@@ -60,14 +130,44 @@ def run(crawl: CrawlResult, options: AuditOptions) -> ModuleResult:
             "Define a Content-Security-Policy that allows only the sources you need.",
             final_url, {},
         )
-    elif "unsafe-inline" in csp.lower() or "unsafe-eval" in csp.lower():
-        collector.add(
-            "sec_csp_weak", "low", "CSP allows unsafe-inline or unsafe-eval",
-            "Allowing inline script or eval weakens the protection CSP provides.",
-            "Replace inline scripts with nonce- or hash-based allowances and remove unsafe-eval.",
-            final_url, {"contains_unsafe_inline": "unsafe-inline" in csp.lower(),
-                        "contains_unsafe_eval": "unsafe-eval" in csp.lower()},
+    else:
+        unsafe = _csp_unsafe_directives(csp)
+        script_weak = bool(
+            unsafe["script_unsafe_inline_directives"] or unsafe["script_unsafe_eval_directives"]
         )
+        style_weak = bool(unsafe["style_unsafe_inline_directives"])
+        evidence = {
+            "contains_unsafe_inline": bool(
+                unsafe["script_unsafe_inline_directives"]
+                or unsafe["style_unsafe_inline_directives"]
+            ),
+            "contains_unsafe_eval": bool(unsafe["script_unsafe_eval_directives"]),
+            **unsafe,
+        }
+        if script_weak:
+            # Inline script / eval is the injection-relevant weakness: low
+            # (4-point penalty), as before this directive-aware parsing.
+            collector.add(
+                "sec_csp_weak", "low", "CSP allows unsafe-inline or unsafe-eval for scripts",
+                "Allowing inline script or eval weakens the protection CSP provides "
+                "against script injection.",
+                "Replace inline scripts with nonce- or hash-based allowances "
+                "(ideally with 'strict-dynamic') and remove unsafe-eval.",
+                final_url, evidence,
+            )
+        elif style_weak:
+            # Style-only 'unsafe-inline' (common with CSS-in-JS/animation
+            # libraries) does not enable script execution, so it is reported
+            # for visibility as info, which never reduces the score.
+            collector.add(
+                "sec_csp_weak", "info", "CSP allows unsafe-inline for styles only",
+                "Inline styles are allowed, but scripts are not weakened by this: "
+                "style-src 'unsafe-inline' does not enable script execution. "
+                "It is reported for visibility and does not reduce the score.",
+                "If practical, move inline styles to stylesheets or nonce/hash-based "
+                "style allowances; keep script-src free of unsafe-inline/unsafe-eval.",
+                final_url, evidence,
+            )
 
     # 4. X-Content-Type-Options
     ran += 1

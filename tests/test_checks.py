@@ -256,6 +256,79 @@ def test_security_good_headers_have_no_findings(good_html, default_options):
     assert result.score == 100
 
 
+def _security_with_csp(good_html, default_options, csp):
+    headers = {**GOOD_HEADERS, "content-security-policy": csp}
+    return security.run(make_crawl(good_html, headers=headers), default_options)
+
+
+def test_security_csp_style_only_unsafe_inline_is_info_without_penalty(good_html, default_options):
+    # Nonce + strict-dynamic scripts; only styles allow inline (e.g. Motion).
+    result = _security_with_csp(
+        good_html,
+        default_options,
+        "default-src 'self'; script-src 'self' 'nonce-abc123' 'strict-dynamic'; "
+        "style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'",
+    )
+    assert rule_ids(result) == {"sec_csp_weak"}
+    finding = result.findings[0]
+    assert finding.severity == "info"
+    assert finding.instances[0].evidence["style_unsafe_inline_directives"] == ["style-src"]
+    assert finding.instances[0].evidence["script_unsafe_inline_directives"] == []
+    assert finding.instances[0].evidence["contains_unsafe_eval"] is False
+    assert result.score == 100  # info findings never reduce the score
+
+
+def test_security_csp_script_unsafe_inline_or_eval_is_low(good_html, default_options):
+    for csp in (
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'",
+        "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self'",
+        "default-src 'unsafe-inline'",  # inherited by scripts and styles
+        "default-src 'unsafe-eval'",  # inherited by scripts
+    ):
+        result = _security_with_csp(good_html, default_options, csp)
+        finding = next(f for f in result.findings if f.rule_id == "sec_csp_weak")
+        assert finding.severity == "low", csp
+        assert result.score == 96, csp
+
+
+def test_security_csp_default_unsafe_overridden_for_scripts(good_html, default_options):
+    # script-src overrides default-src, but styles still inherit it: info only.
+    result = _security_with_csp(
+        good_html,
+        default_options,
+        "default-src 'unsafe-inline' 'unsafe-eval'; "
+        "script-src 'self' 'nonce-abc123' 'strict-dynamic'; frame-ancestors 'none'",
+    )
+    finding = next(f for f in result.findings if f.rule_id == "sec_csp_weak")
+    assert finding.severity == "info"
+    assert finding.instances[0].evidence["style_unsafe_inline_directives"] == ["default-src"]
+    assert result.score == 100
+
+    # Both script and style override default-src: no effective unsafe allowance.
+    result = _security_with_csp(
+        good_html,
+        default_options,
+        "default-src 'unsafe-inline' 'unsafe-eval'; script-src 'self'; style-src 'self'; "
+        "frame-ancestors 'none'",
+    )
+    assert result.findings == []
+    assert result.score == 100
+
+
+def test_security_csp_unsafe_tokens_in_unrelated_directives_are_ignored(
+    good_html, default_options
+):
+    result = _security_with_csp(
+        good_html,
+        default_options,
+        "default-src 'self'; script-src 'self' https://unsafe-inline.example.com; "
+        "style-src 'self' 'unsafe-eval'; img-src 'self' 'unsafe-inline'; "
+        "frame-ancestors 'none'",
+    )
+    assert result.findings == []
+    assert result.score == 100
+
+
 def test_security_flags_missing_headers_and_mixed_content(issues_html, default_options):
     crawl = make_crawl(issues_html, headers={"content-type": "text/html; charset=utf-8"})
     result = security.run(crawl, default_options)

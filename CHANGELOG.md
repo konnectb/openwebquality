@@ -22,6 +22,11 @@ All notable changes to OpenWebQuality are documented here. Format follows Keep a
 
 ### Fixed
 
+- `sec_csp_weak` now parses CSP directives (honoring `default-src` fallback)
+  instead of substring-matching the whole header: `unsafe-inline`/`unsafe-eval`
+  effective for scripts stays `low`, while `unsafe-inline` effective only for
+  styles (e.g. `style-src 'unsafe-inline'` alongside a nonce/`strict-dynamic`
+  `script-src`) is `info` and no longer reduces the security score.
 - Hreflang (and canonical) attribute lookup is now case-insensitive, so served
   markup with camelCase attribute names such as Next.js `hrefLang` is recognized
   regardless of parser casing behavior, with regression tests.
