@@ -4,6 +4,8 @@ All notable changes to OpenWebQuality are documented here. Format follows Keep a
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-23
+
 ### Added
 
 - Entity identity checks in Social / Meta (Phase 1): per-platform profile URL

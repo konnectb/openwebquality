@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-DEFAULT_USER_AGENT = "OpenWebQuality/0.1.0 (read-only web quality audit bot)"
+DEFAULT_USER_AGENT = "OpenWebQuality/0.2.0 (read-only web quality audit bot)"
 
 # User agents used only for read-only access checks. These are readiness probes,
 # not measurements of citations or rankings in AI answers.
