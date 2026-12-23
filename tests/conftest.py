@@ -98,6 +98,7 @@ def make_crawl(
     rendered: dict[str, Any] | None = None,
     axe: dict[str, Any] | None = None,
     lighthouse: dict[str, Any] | None = None,
+    social_image: dict[str, Any] | None = None,
 ) -> CrawlResult:
     if pages is None:
         if html is None:
@@ -123,6 +124,15 @@ def make_crawl(
         axe = {"status": "not_run", "reason": "Disabled in test."}
     if lighthouse is None:
         lighthouse = {"status": "not_run", "reason": "Disabled in test."}
+    if social_image is None:
+        social_image = {
+            "url": "https://example.com/assets/og-card.png",
+            "status": 200,
+            "content_type": "image/png",
+            "bytes": 150_000,
+            "truncated": False,
+            "error": None,
+        }
     return CrawlResult(
         target=url,
         final_url=pages[0].final_url,
@@ -139,4 +149,5 @@ def make_crawl(
         rendered=rendered,
         axe=axe,
         lighthouse=lighthouse,
+        social_image=social_image,
     )

@@ -9,7 +9,7 @@ from ..crawler import CrawlResult
 from ..models import ModuleResult
 from ..scoring import finalize_module
 from ..security import origin_of
-from .common import FindingCollector, excerpt, html_pages, make_soup
+from .common import FindingCollector, attr_ci, excerpt, html_pages, make_soup, rel_tokens
 
 VALID_LANG_PREFIXES = {
     "ar", "bg", "ca", "cs", "da", "de", "el", "en", "es", "et", "fa", "fi", "fr", "he", "hi",
@@ -141,8 +141,9 @@ def run(crawl: CrawlResult, options: AuditOptions) -> ModuleResult:
         for page in html:
             soup = make_soup(page)
             canonicals = [
-                link for link in soup.find_all("link", href=True)
-                if "canonical" in [str(rel).lower() for rel in (link.get("rel") or [])]
+                link for link in soup.find_all("link")
+                if attr_ci(link, "href")
+                and "canonical" in rel_tokens(link)
             ]
             if not canonicals:
                 collector.add(
@@ -159,7 +160,7 @@ def run(crawl: CrawlResult, options: AuditOptions) -> ModuleResult:
                     "Keep exactly one canonical link per page.",
                     page.final_url, {"count": len(canonicals)},
                 )
-            href = str(canonicals[0].get("href") or "").strip()
+            href = str(attr_ci(canonicals[0], "href") or "").strip()
             if not href.lower().startswith(("http://", "https://")):
                 collector.add(
                     "seo_canonical_not_absolute", "medium", "Canonical URL is not absolute",
@@ -186,9 +187,13 @@ def run(crawl: CrawlResult, options: AuditOptions) -> ModuleResult:
         for page in html:
             soup = make_soup(page)
             alternates = []
-            for link in soup.find_all("link", href=True):
-                rels = [str(rel).lower() for rel in (link.get("rel") or [])]
-                if "alternate" in rels and link.get("hreflang"):
+            for link in soup.find_all("link"):
+                if not attr_ci(link, "href"):
+                    continue
+                rels = rel_tokens(link)
+                # Attribute names are case-insensitive; frameworks such as
+                # Next.js may emit camelCase hrefLang in served markup.
+                if "alternate" in rels and attr_ci(link, "hreflang"):
                     alternates.append(link)
             if not alternates:
                 continue
@@ -199,8 +204,8 @@ def run(crawl: CrawlResult, options: AuditOptions) -> ModuleResult:
             invalid_code_found = False
             page_clean = page.final_url.split("#", 1)[0].rstrip("/")
             for link in alternates:
-                code = str(link.get("hreflang") or "").strip().lower()
-                href = str(link.get("href") or "").strip()
+                code = str(attr_ci(link, "hreflang") or "").strip().lower()
+                href = str(attr_ci(link, "href") or "").strip()
                 if not code or not _is_valid_hreflang(code):
                     invalid_code_found = True
                 if code == "x-default":

@@ -91,6 +91,50 @@ def make_soup(page: PageData) -> BeautifulSoup:
     return BeautifulSoup(page.body, "html.parser")
 
 
+def attr_ci(tag: Any, name: str) -> Any:
+    """Return an HTML attribute value, matching the attribute name case-insensitively.
+
+    HTML attribute names are ASCII case-insensitive, and some frameworks emit
+    camelCase spellings in served markup (for example Next.js ``hrefLang``).
+    ``html.parser`` lowercases names today, but check modules must not depend
+    on a specific parser preserving that behavior.
+    """
+    attrs = getattr(tag, "attrs", None) or {}
+    wanted = name.lower()
+    for key, value in attrs.items():
+        if str(key).lower() == wanted:
+            return value
+    return None
+
+
+def meta_content(soup: BeautifulSoup, key: str) -> str:
+    """Return the first non-empty meta content for a property/name key (case-insensitive)."""
+    wanted = key.lower()
+    for meta in soup.find_all("meta"):
+        for attr_name in ("property", "name"):
+            value = attr_ci(meta, attr_name)
+            if value is not None and str(value).strip().lower() == wanted:
+                content = str(attr_ci(meta, "content") or "").strip()
+                if content:
+                    return content
+    return ""
+
+
+def meta_contents(soup: BeautifulSoup, key: str) -> list[str]:
+    """Return every non-empty meta content for a property/name key (case-insensitive)."""
+    wanted = key.lower()
+    values: list[str] = []
+    for meta in soup.find_all("meta"):
+        for attr_name in ("property", "name"):
+            value = attr_ci(meta, attr_name)
+            if value is not None and str(value).strip().lower() == wanted:
+                content = str(attr_ci(meta, "content") or "").strip()
+                if content:
+                    values.append(content)
+                break
+    return values
+
+
 def visible_text(soup: BeautifulSoup) -> str:
     clone = BeautifulSoup(str(soup), "html.parser")
     for tag in clone(["script", "style", "noscript", "template", "svg", "iframe"]):
@@ -116,3 +160,13 @@ def header(page: PageData, name: str) -> str | None:
 
 def header_all(page: PageData, name: str) -> list[str]:
     return page.header_all(name)
+
+
+def rel_tokens(tag: Any) -> list[str]:
+    """Return lowercased rel tokens whether the parser stored a list or a string."""
+    raw = attr_ci(tag, "rel")
+    if raw is None:
+        return []
+    if isinstance(raw, (list, tuple)):
+        return [str(item).lower() for item in raw]
+    return str(raw).lower().split()

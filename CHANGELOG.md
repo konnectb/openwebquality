@@ -6,6 +6,20 @@ All notable changes to OpenWebQuality are documented here. Format follows Keep a
 
 ### Added
 
+- Social / Meta check module (seventh dimension, weight 12%; other module weights
+  rebalanced to keep the total at 100%): Open Graph completeness, `og:url`,
+  `og:locale` format/language agreement, `og:locale:alternate` coverage on
+  multilingual pages, declared `og:image` dimensions, one bounded SSRF-validated
+  `og:image` probe for reachability and byte weight, Twitter/X card and
+  `twitter:site`, `fb:app_id`, and schema `sameAs` versus visible social profile
+  links. Optional identity tags are `info` recommendations and never reduce a score.
+
+### Fixed
+
+- Hreflang (and canonical) attribute lookup is now case-insensitive, so served
+  markup with camelCase attribute names such as Next.js `hrefLang` is recognized
+  regardless of parser casing behavior, with regression tests.
+
 - GitHub Pages documentation site (`site/`) with product overview, six audit dimensions, real example.com demo report, installation guide, docs, contribution and MIT license sections; deployed by `.github/workflows/pages.yml`.
 - Beta program guide (`docs/beta.md`) and structured beta feedback issue form.
 - README quick start with release-wheel and source-install options, optional Node tool notes, troubleshooting and links to the live site and demo.

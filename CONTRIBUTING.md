@@ -43,7 +43,7 @@ Please avoid:
 ## Adding or changing a rule
 
 1. Add the rule to the relevant module in `src/openwebquality/checks/`.
-2. Use a stable `rule_id` prefixed by the module (`seo_`, `ai_`, `sd_`, `a11y_`, `perf_`, `sec_`).
+2. Use a stable `rule_id` prefixed by the module (`seo_`, `ai_`, `sd_`, `social_`, `a11y_`, `perf_`, `sec_`).
 3. Include verifiable evidence (URL, status, snippet, header, selector or metric).
 4. Report `NOT_RUN` with a reason when a check cannot execute. Never award points for checks that did not run.
 5. Add tests for pass and fail cases in `tests/test_checks.py`.

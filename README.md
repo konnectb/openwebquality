@@ -2,13 +2,13 @@
 
 **Reproducible, evidence-backed web quality and AI-search readiness audits for small and medium websites.**
 
-One command checks six dimensions, records evidence for every finding, and fails the build when quality drops.
+One command checks seven dimensions, records evidence for every finding, and fails the build when quality drops.
 
 > **Status:** `v0.1.0` (December 2026) public beta. Public repository: [konnectb/openwebquality](https://github.com/konnectb/openwebquality). Documentation site and live demo: [konnectb.github.io/openwebquality](https://konnectb.github.io/openwebquality/). Release [`v0.1.0`](https://github.com/konnectb/openwebquality/releases/tag/v0.1.0) is available on GitHub. Local lint, 77 tests, Node syntax checks and package build pass. CI passed on the release commit; see the Actions tab and [HANDOFF.md](HANDOFF.md).
 
 ## Why OpenWebQuality
 
-- **One report, six dimensions:** Technical SEO, AI Search Readiness, Structured Data, Accessibility, Performance and Basic Security.
+- **One report, seven dimensions:** Technical SEO, AI Search Readiness, Structured Data, Social / Meta, Accessibility, Performance and Basic Security.
 - **Evidence first:** every finding includes affected URLs, HTTP or HTML evidence, a concrete fix, and a stable rule ID.
 - **Honest coverage:** modules report `COMPLETED`, `PARTIAL` or `NOT_RUN`. Partial and not-run modules never add points and are excluded from the overall score.
 - **AI readiness is checked as served:** robots.txt rules per AI bot, live probes with real bot user agents, server-rendered vs JavaScript-rendered content, quotable content structure and optional `llms.txt`.
@@ -115,6 +115,7 @@ The action installs the Python package and, when `node-tools` is `true`, Playwri
 | Technical SEO | title, meta description, H1, canonical, hreflang, noindex, robots.txt, sitemap, broken internal links | HTTP + served HTML |
 | AI Search Readiness | robots rules per AI bot, live bot probes, HTML vs rendered content, thin content, heading structure, `llms.txt` | HTTP + Playwright |
 | Structured Data | JSON-LD presence, syntax, WebSite/Organization/business types, required fields, URL consistency | served HTML |
+| Social / Meta | Open Graph completeness, og:url, og:locale + alternates for multilingual pages, og:image dimensions/reachability/weight, Twitter/X card, twitter:site, fb:app_id, schema sameAs vs visible profile links | served HTML + one bounded og:image probe |
 | Accessibility | `lang`, image alt, form labels, heading order, link names, iframe titles, axe-core rules | served HTML + axe-core |
 | Performance | Lighthouse mobile score, LCP, CLS, TBT, page weight | local Lighthouse |
 | Basic Security | HTTPS, HSTS, CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame protection, mixed content, cookie flags | HTTP headers + HTML |
@@ -131,9 +132,9 @@ The complete rule catalog is in [docs/rules.md](docs/rules.md). Scoring and cove
 ## Scoring model (short version)
 
 - Each module starts at 100 and subtracts a fixed penalty per unique failing rule: critical 30, high 18, medium 9, low 4, info 0.
-- Module weights: Technical SEO 22%, AI Search Readiness 20%, Structured Data 12%, Accessibility 16%, Performance 18%, Basic Security 12%.
+- Module weights: Technical SEO 20%, AI Search Readiness 18%, Structured Data 10%, Social / Meta 12%, Accessibility 14%, Performance 16%, Basic Security 10%.
 - Overall score = weighted average over **fully completed modules only**.
-- Overall coverage = completed modules / 6. Partial and not-run modules are listed in the report and never contribute points.
+- Overall coverage = completed modules / 7. Partial and not-run modules are listed in the report and never contribute points.
 - If no module completed, the overall score is `null` and the grade is `NOT RATED`.
 
 ## Reports

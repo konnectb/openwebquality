@@ -13,12 +13,13 @@ SEVERITY_RANK = {name: index for index, name in enumerate(SEVERITIES)}
 
 # Module order, display name and weight. Weights sum to 1.0.
 MODULES: tuple[tuple[str, str, float], ...] = (
-    ("technical_seo", "Technical SEO", 0.22),
-    ("ai_readiness", "AI Search Readiness", 0.20),
-    ("structured_data", "Structured Data", 0.12),
-    ("accessibility", "Accessibility", 0.16),
-    ("performance", "Performance", 0.18),
-    ("security", "Basic Security", 0.12),
+    ("technical_seo", "Technical SEO", 0.20),
+    ("ai_readiness", "AI Search Readiness", 0.18),
+    ("structured_data", "Structured Data", 0.10),
+    ("social_meta", "Social / Meta", 0.12),
+    ("accessibility", "Accessibility", 0.14),
+    ("performance", "Performance", 0.16),
+    ("security", "Basic Security", 0.10),
 )
 MODULE_NAMES = {key: name for key, name, _ in MODULES}
 MODULE_WEIGHTS = {key: weight for key, _, weight in MODULES}

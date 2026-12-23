@@ -9,6 +9,7 @@ from openwebquality.checks import (
     ai_readiness,
     performance,
     security,
+    social_meta,
     structured_data,
     technical_seo,
 )
@@ -393,3 +394,121 @@ def test_performance_is_partial_when_some_lighthouse_runs_fail(good_html, defaul
     assert overall.score is None
     assert overall.grade == "NOT RATED"
     assert overall.partial_modules == ["performance"]
+
+
+# ---------------------------------------------------------------------------
+# Hreflang attribute-name casing (Next.js hrefLang regression)
+# ---------------------------------------------------------------------------
+
+def test_hreflang_nextjs_camelcase_attributes_are_recognized(default_options):
+    # Next.js-style served markup: camelCase hrefLang, en/es/x-default cluster
+    # that references the current page. No hreflang finding may be raised.
+    html = (
+        "<!doctype html><html lang='en'><head><title>Konnect-style fixture</title>"
+        "<meta name='description' content='Bilingual fixture page for hreflang casing.'>"
+        "<link rel='canonical' href='https://example.com/'>"
+        "<link rel='alternate' hrefLang='en' href='https://example.com/'>"
+        "<link rel='alternate' hrefLang='es' href='https://example.com/es'>"
+        "<link rel='alternate' hrefLang='x-default' href='https://example.com/'>"
+        "</head><body><h1>Fixture</h1></body></html>"
+    )
+    result = technical_seo.run(make_crawl(html), default_options)
+    hreflang_ids = {rule for rule in rule_ids(result) if "hreflang" in rule}
+    assert hreflang_ids == set()
+
+
+def test_attr_ci_matches_case_preserved_attribute_names():
+    # Simulate a parser that preserves attribute-name casing.
+    from bs4 import BeautifulSoup
+
+    from openwebquality.checks.common import attr_ci, rel_tokens
+
+    soup = BeautifulSoup("<link rel='alternate' href='https://example.com/'>", "html.parser")
+    link = soup.find("link")
+    link.attrs = {"rel": "alternate", "hrefLang": "es", "HREF": "https://example.com/es"}
+    assert attr_ci(link, "hreflang") == "es"
+    assert attr_ci(link, "href") == "https://example.com/es"
+    assert rel_tokens(link) == ["alternate"]
+
+
+# ---------------------------------------------------------------------------
+# Social / Meta
+# ---------------------------------------------------------------------------
+
+def test_social_meta_good_fixture_is_clean(good_html, default_options):
+    result = social_meta.run(make_crawl(good_html), default_options)
+    assert result.status == "completed"
+    assert result.checks_run == result.checks_total == 9
+    assert result.score == 100
+    assert result.findings == []
+
+
+def test_social_meta_flags_missing_og_twitter_and_profiles(default_options):
+    html = (
+        "<!doctype html><html lang='en'><head><title>Plain</title></head>"
+        "<body><h1>Plain page</h1></body></html>"
+    )
+    result = social_meta.run(make_crawl(html), default_options)
+    ids = rule_ids(result)
+    assert {
+        "social_og_missing",
+        "social_og_locale_invalid",
+        "social_twitter_card_missing",
+        "social_profiles_missing",
+    } <= ids
+    # Optional identity tags are recommendations and never reduce the score.
+    assert "social_fb_app_id_missing" in ids
+    assert "social_twitter_site_missing" in ids
+    assert result.status == "completed"
+    assert result.score == 100 - (9 + 4 + 4 + 4)
+
+
+def test_social_meta_locale_alternate_and_image_weight(default_options):
+    html = (
+        "<!doctype html><html lang='en'><head><title>Bilingual</title>"
+        "<link rel='alternate' hreflang='en' href='https://example.com/'>"
+        "<link rel='alternate' hreflang='es' href='https://example.com/es'>"
+        "<meta property='og:title' content='Bilingual'>"
+        "<meta property='og:description' content='Bilingual fixture.'>"
+        "<meta property='og:type' content='website'>"
+        "<meta property='og:url' content='https://example.com/'>"
+        "<meta property='og:locale' content='en'>"
+        "<meta property='og:image' content='https://example.com/og.png'>"
+        "<meta name='twitter:card' content='summary_large_image'>"
+        "</head><body><h1>Bilingual</h1>"
+        "<a href='https://www.facebook.com/example'>Facebook</a></body></html>"
+    )
+    heavy = {
+        "url": "https://example.com/og.png", "status": 200,
+        "content_type": "image/png", "bytes": 987_000,
+        "truncated": False, "error": None,
+    }
+    result = social_meta.run(make_crawl(html, social_image=heavy), default_options)
+    ids = rule_ids(result)
+    assert "social_og_locale_invalid" in ids  # bare "en" is not en_US form
+    assert "social_og_locale_alternate_missing" in ids
+    assert "social_og_image_dimensions" in ids
+    assert "social_og_image_heavy" in ids
+    heavy_finding = next(f for f in result.findings if f.rule_id == "social_og_image_heavy")
+    assert heavy_finding.instances[0].evidence["bytes"] == 987_000
+    assert "social_sameas_incomplete" in ids
+
+
+def test_social_meta_unreachable_image_and_partial_without_probe(good_html, default_options):
+    unreachable = {
+        "url": "https://example.com/assets/og-card.png", "status": 404,
+        "content_type": "text/html", "bytes": 1200,
+        "truncated": False, "error": None,
+    }
+    result = social_meta.run(make_crawl(good_html, social_image=unreachable), default_options)
+    assert "social_og_image_unreachable" in rule_ids(result)
+    assert result.status == "completed"
+
+    no_probe = {"url": None, "status": None, "content_type": None,
+                "bytes": None, "truncated": False, "error": None}
+    partial = social_meta.run(make_crawl(good_html, social_image=no_probe), default_options)
+    assert partial.status == "partial"
+    assert partial.checks_run == partial.checks_total - 1
+    assert any("NOT_RUN" in note for note in partial.notes)
+    overall = compute_overall([partial])
+    assert overall.score is None  # partial modules never add points
