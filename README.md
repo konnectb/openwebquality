@@ -186,6 +186,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). The project composes:
 
 Project handoff and release status: [HANDOFF.md](HANDOFF.md). Community value and maintenance: [docs/open-source-value.md](docs/open-source-value.md).
 
+## Built by Konnect
+
+OpenWebQuality is developed by [Konnect Business Solutions](https://konnectb.com/), which uses it as its own diagnostic laboratory: Konnect audits konnectb.com with the same tool it offers clients. If your business is not showing up on Google, see how Konnect approaches [Google visibility and WhatsApp automation](https://konnectb.com/google-visibility) — en español: [¿No apareces en Google? Te podemos ayudar](https://konnectb.com/es/visibilidad-en-google).
+
 ## License
 
 MIT © 2026 Konnect Business LLC. See [LICENSE](LICENSE).
