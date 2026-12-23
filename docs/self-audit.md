@@ -2,7 +2,9 @@
 
 Konnect uses its own site as the public test lab. The
 [Self-audit workflow](../.github/workflows/self-audit.yml) runs every Sunday
-(and on manual dispatch) against <https://konnectb.com/>, our own site.
+(and on manual dispatch) against [konnectb.com](https://konnectb.com/), our own site — including the
+[Google visibility page](https://konnectb.com/es/visibilidad-en-google)
+that this laboratory work produced.
 
 ## Badge
 
