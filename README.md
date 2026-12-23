@@ -4,7 +4,7 @@
 
 One command checks seven dimensions, records evidence for every finding, and fails the build when quality drops.
 
-> **Status:** `v0.1.0` (December 2026) public beta. Public repository: [konnectb/openwebquality](https://github.com/konnectb/openwebquality). Documentation site and live demo: [konnectb.github.io/openwebquality](https://konnectb.github.io/openwebquality/). Release [`v0.1.0`](https://github.com/konnectb/openwebquality/releases/tag/v0.1.0) is available on GitHub. Local lint, 77 tests, Node syntax checks and package build pass. CI passed on the release commit; see the Actions tab and [HANDOFF.md](HANDOFF.md).
+> **Status:** `v0.2.0` (December 2026) public beta. Public repository: [konnectb/openwebquality](https://github.com/konnectb/openwebquality). Documentation site and live demo: [konnectb.github.io/openwebquality](https://konnectb.github.io/openwebquality/). Install from PyPI with `pip install openwebquality` once the `v0.2.0` release is published (Trusted Publishing setup: [docs/releasing.md](docs/releasing.md)). CI passed on the release commit; see the Actions tab and [HANDOFF.md](HANDOFF.md).
 
 ## Why OpenWebQuality
 
@@ -25,19 +25,19 @@ OpenWebQuality measures **readiness**: whether AI crawlers can fetch, parse and 
 
 Requirements: Python 3.12+. Node.js 20+ is optional for browser-based checks (Playwright render, axe-core and Lighthouse).
 
-### Option A — Release wheel (fast static audit)
+### Option A — PyPI (fast static audit)
 
-Install the published wheel in a virtual environment. No clone and no Node.js are required.
+Install from PyPI in a virtual environment. No clone and no Node.js are required.
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
-pip install "https://github.com/konnectb/openwebquality/releases/download/v0.1.0/openwebquality-0.1.0-py3-none-any.whl"
+pip install openwebquality
 openwebquality audit https://example.com --output reports
 ```
 
-With the wheel alone, static checks run. The optional Node helpers live in the repository checkout, so rendering, axe-core and Lighthouse report `NOT_RUN`, their modules report `PARTIAL` or `NOT_RUN`, and they are excluded from the overall score. Use Option B for full coverage.
+With the PyPI package alone, static checks run. The optional Node helpers live in the repository checkout, so rendering, axe-core and Lighthouse report `NOT_RUN`, their modules report `PARTIAL` or `NOT_RUN`, and they are excluded from the overall score. Use Option B for full coverage.
 
 ### Option B — Clone from source (full coverage)
 
@@ -97,7 +97,7 @@ Exit codes:
 
 ```yaml
 - name: OpenWebQuality audit
-  uses: konnectb/openwebquality@v0.1.0
+  uses: konnectb/openwebquality@v0.2.0
   with:
     url: https://example.com
     max-pages: "5"
@@ -158,7 +158,7 @@ The `--compare baseline.json` option adds new findings, resolved findings, worse
 
 ## Beta and feedback
 
-`v0.1.0` is an early public beta. Test it on a site you own or are authorized to audit, then open a [beta feedback issue](https://github.com/konnectb/openwebquality/issues/new?template=beta_feedback.yml) or a [bug report](https://github.com/konnectb/openwebquality/issues/new?template=bug_report.yml). Never include secrets, private customer data or personal paths. See [docs/beta.md](docs/beta.md) for simple steps, privacy rules, known limits and what to test. Security issues must follow [SECURITY.md](SECURITY.md), not a public issue.
+`v0.2.0` is an early public beta. Test it on a site you own or are authorized to audit, then open a [beta feedback issue](https://github.com/konnectb/openwebquality/issues/new?template=beta_feedback.yml) or a [bug report](https://github.com/konnectb/openwebquality/issues/new?template=bug_report.yml). Never include secrets, private customer data or personal paths. See [docs/beta.md](docs/beta.md) for simple steps, privacy rules, known limits and what to test. Security issues must follow [SECURITY.md](SECURITY.md), not a public issue.
 
 ## Troubleshooting
 
